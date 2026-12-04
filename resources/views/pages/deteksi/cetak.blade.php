@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Laporan Deteksi — SIMAKSI</title>
+    <title>Laporan Deteksi — SIMATRA</title>
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
 
@@ -213,8 +213,8 @@
 
     {{-- Header Laporan --}}
     <div class="report-header">
-        <h1>SIMAKSI</h1>
-        <p>Sistem Informasi Monitoring dan Analisis Konflik Satwa Liar Indonesia</p>
+        <h1>SIMATRA</h1>
+        <p>Sistem Informasi Deteksi dan Klasifikasi Satwa Liar Sumatera</p>
         <p>Laporan Hasil Deteksi • Dicetak {{ now()->format('d M Y, H:i') }} WIB</p>
     </div>
 
@@ -352,7 +352,7 @@
 
     {{-- Footer --}}
     <div class="footer">
-        <p>Dokumen ini di-generate oleh SIMAKSI — Sistem Informasi Monitoring dan Analisis Konflik Satwa Liar Indonesia</p>
+        <p>Dokumen ini di-generate oleh SIMATRA — Sistem Informasi Deteksi dan Klasifikasi Satwa Liar Sumatera</p>
         <p>Data bersumber dari BKSDA, Mongabay Indonesia, KLHK, dan media konservasi nasional.</p>
     </div>
 </body>

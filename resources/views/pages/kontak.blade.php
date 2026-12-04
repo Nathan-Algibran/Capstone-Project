@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @section('title', 'Kontak')
-@section('meta_description', 'Hubungi tim SIMAKSI — informasi kontak dan form pertanyaan seputar sistem deteksi satwa liar Sumatra.')
+@section('meta_description', 'Hubungi tim SIMATRA — informasi kontak dan form pertanyaan seputar sistem deteksi satwa liar Sumatera.')
 
 @section('content')
 
@@ -12,18 +12,18 @@
                 Kontak
             </h1>
             <p class="text-cream-100/70 text-lg max-w-2xl mx-auto">
-                Punya pertanyaan tentang SIMAKSI? Jangan ragu untuk menghubungi kami.
+                Punya pertanyaan tentang SIMATRA? Jangan ragu untuk menghubungi kami.
             </p>
         </div>
     </section>
 
     {{-- Content --}}
-    <section class="py-12 lg:py-16 bg-cream-50">
+    <section class="py-12 lg:py-24 bg-cream-50">
         <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12">
 
                 {{-- Info Kontak --}}
-                <div>
+                <div class="reveal">
                     <x-section-heading
                         title="Informasi Kontak"
                         align="left"
@@ -53,7 +53,7 @@
                                     </div>
                                     <div>
                                         <p class="font-semibold text-forest-900">Program Studi</p>
-                                        <p class="text-sm text-text-500">Informasi akan ditambahkan</p>
+                                        <p class="text-sm text-text-500">Informatika</p>
                                     </div>
                                 </div>
                                 <div class="flex items-start gap-3">
@@ -64,7 +64,7 @@
                                     </div>
                                     <div>
                                         <p class="font-semibold text-forest-900">Email</p>
-                                        <p class="text-sm text-text-500">simaksi@university.ac.id</p>
+                                        <p class="text-sm text-text-500">simatra@university.ac.id</p>
                                     </div>
                                 </div>
                             </div>
@@ -74,7 +74,7 @@
                         <div class="bg-gradient-to-br from-forest-900 to-forest-700 rounded-2xl p-6 text-cream-50">
                             <h3 class="text-lg font-bold font-heading mb-3">Tentang Project Ini</h3>
                             <p class="text-cream-100/70 text-sm leading-relaxed">
-                                SIMAKSI adalah Capstone Project yang mengintegrasikan AI dan data
+                                SIMATRA adalah Capstone Project yang mengintegrasikan AI dan data
                                 ekologi untuk konservasi satwa liar Sumatra. Sistem ini dikembangkan
                                 sebagai alat bantu bagi peneliti dan petugas konservasi.
                             </p>
@@ -91,7 +91,7 @@
                 </div>
 
                 {{-- Form Kontak --}}
-                <div>
+                <div class="reveal">
                     <x-section-heading
                         title="Kirim Pesan"
                         align="left"

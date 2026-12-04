@@ -1,22 +1,4 @@
-"""
-API untuk pipeline deteksi + klasifikasi spesies satwa liar.
-Dijalankan LOKAL di komputer kamu (bukan di Colab), supaya bisa jalan terus
-berdampingan dengan Laravel.
 
-CARA SETUP:
-1. Download 'best_model.pth' dari Google Drive ke folder yang sama dengan
-   file ini, taruh di dalam folder bernama 'models/' (buat foldernya kalau
-   belum ada): models/best_model.pth
-
-2. Install semua library yang dibutuhkan:
-   py -m pip install fastapi uvicorn python-multipart torch torchvision PytorchWildlife pillow
-
-3. Jalankan API dengan:
-   py -m uvicorn api:app --reload --port 8001
-
-4. Buka browser ke http://127.0.0.1:8001/docs untuk test API langsung
-   lewat antarmuka Swagger bawaan FastAPI (bisa upload gambar dari situ).
-"""
 
 import io
 import os
@@ -40,13 +22,10 @@ CLASSIFIER_INPUT_SIZE = 224
 
 app = FastAPI(title="Wildlife Detection & Classification API")
 
-# CORS: izinkan Laravel (atau frontend lain) memanggil API ini.
-# Kalau nanti Laravel manggil dari server-side (pakai Guzzle/HTTP client PHP),
-# CORS sebenarnya tidak wajib. Tapi kalau ada kemungkinan JS di browser
-# manggil API ini langsung, middleware ini diperlukan.
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],  # untuk development; batasi ke domain Laravel kamu saat production
+    allow_origins=["*"],  # untuk development
     allow_methods=["*"],
     allow_headers=["*"],
 )

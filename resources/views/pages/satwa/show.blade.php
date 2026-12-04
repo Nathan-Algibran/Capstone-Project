@@ -86,12 +86,12 @@
     </section>
 
     {{-- Detail Info --}}
-    <section class="py-12 lg:py-16 bg-cream-50">
+    <section class="py-12 lg:py-24 bg-cream-50">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
 
                 {{-- Deskripsi (lebar) --}}
-                <div class="lg:col-span-2 space-y-8">
+                <div class="lg:col-span-2 space-y-8 reveal">
                     {{-- Deskripsi --}}
                     <div class="bg-white rounded-2xl p-6 lg:p-8 shadow-sm border border-cream-100">
                         <h2 class="text-2xl font-bold font-heading text-forest-900 mb-4">Tentang {{ $species->nama_umum }}</h2>
@@ -117,7 +117,7 @@
                 </div>
 
                 {{-- Sidebar info --}}
-                <div class="space-y-6">
+                <div class="space-y-6 reveal">
                     {{-- Habitat --}}
                     <div class="bg-white rounded-2xl p-6 shadow-sm border border-cream-100">
                         <h3 class="text-lg font-bold font-heading text-forest-900 mb-3">Habitat</h3>

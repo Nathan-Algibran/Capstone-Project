@@ -1,0 +1,746 @@
+{
+  "split_csv": "D:\\kuliah\\semester 5\\Capstone\\dataset\\wcs_species_split.csv",
+  "dataset_root": "D:\\kuliah\\semester 5\\Capstone\\dataset\\dataset_images",
+  "csv_rows": {
+    "train": 10911,
+    "val": 2333,
+    "test": 2354
+  },
+  "local_images": {
+    "train": 10870,
+    "val": 2326,
+    "test": 2347
+  },
+  "sites": {
+    "train": [
+      "001",
+      "002",
+      "003",
+      "004",
+      "unknown"
+    ],
+    "val": [
+      "001",
+      "002",
+      "003",
+      "004",
+      "unknown"
+    ],
+    "test": [
+      "001",
+      "002",
+      "003",
+      "004",
+      "unknown"
+    ]
+  },
+  "locations": {
+    "train": 823,
+    "val": 566,
+    "test": 554
+  },
+  "location_date": {
+    "train": 4229,
+    "val": 1503,
+    "test": 1520
+  },
+  "test_provenance": {
+    "site_overlap": 5,
+    "test_sites": 5,
+    "test_only_sites": [],
+    "location_overlap": 534,
+    "test_locations": 554,
+    "test_only_locations": 20,
+    "test_rows_sharing_location_date_with_train": 1812,
+    "test_rows": 2354,
+    "test_rows_sharing_location_date_pct": 76.98,
+    "test_rows_unseen_location": 22,
+    "test_rows_unseen_location_pct": 0.93,
+    "unseen_location_class_counts": {
+      "argusianus argus": 3,
+      "helarctos malayanus": 1,
+      "hystrix brachyura": 4,
+      "macaca fascicularis": 1,
+      "macaca nemestrina": 2,
+      "muntiacus muntjak": 4,
+      "paguma larvata": 1,
+      "sus scrofa": 1,
+      "tapirus indicus": 5
+    }
+  },
+  "duplicate_file_names_across_splits": 0,
+  "exact_content_duplicates": {
+    "candidate_same_size_groups": 106,
+    "candidate_files_hashed": 219,
+    "duplicate_hash_groups_across_splits": 41,
+    "duplicate_files_across_splits": 89,
+    "conflicting_label_hash_groups": 25,
+    "conflicting_label_files": 54,
+    "test_files_duplicated_in_train": 18,
+    "test_files_duplicated_in_train_conflicting_label": 10,
+    "test_duplicates_in_train": [
+      {
+        "sha256": "9c052cb0756f8a18c0cad553e44eb8a210a5ea2fda0c0cd9e16095f2caf14606",
+        "path": "test\\macaca_fascicularis\\64bc1508-92d5-11e9-bfce-000d3a74c7de_1225.jpg",
+        "test_class": "macaca_fascicularis",
+        "train_classes": [
+          "macaca_fascicularis"
+        ],
+        "conflicting_label": false
+      },
+      {
+        "sha256": "db7ca7c8b58ddab4b886a673cce0a55e26c56bd56abc8992e84e340b9d8603f9",
+        "path": "test\\macaca_fascicularis\\64bd9b98-92d5-11e9-993b-000d3a74c7de_1248.jpg",
+        "test_class": "macaca_fascicularis",
+        "train_classes": [
+          "macaca_fascicularis"
+        ],
+        "conflicting_label": false
+      },
+      {
+        "sha256": "3c7cfb363f6aae4e54ba383294cfdd61b0d7a5ca57a11edb241285d2ac859497",
+        "path": "test\\macaca_fascicularis\\64be85ee-92d5-11e9-a089-000d3a74c7de_1269.jpg",
+        "test_class": "macaca_fascicularis",
+        "train_classes": [
+          "macaca_fascicularis"
+        ],
+        "conflicting_label": false
+      },
+      {
+        "sha256": "2b111161e269a7ea0aa14b5d894b9581c89642ebc75ffb20e48051ca5e888350",
+        "path": "test\\macaca_fascicularis\\648ffbef-92d5-11e9-94c3-000d3a74c7de_0238.jpg",
+        "test_class": "macaca_fascicularis",
+        "train_classes": [
+          "macaca_fascicularis"
+        ],
+        "conflicting_label": false
+      },
+      {
+        "sha256": "238c56d5628476994166d2b871d8b937b3033a8d55ea2f79463885324b61a8bb",
+        "path": "test\\macaca_fascicularis\\64952c00-92d5-11e9-b17b-000d3a74c7de_0357.jpg",
+        "test_class": "macaca_fascicularis",
+        "train_classes": [
+          "macaca_fascicularis"
+        ],
+        "conflicting_label": false
+      },
+      {
+        "sha256": "553aa9be8d090ccfc6fc8862824e50c2a231411787cf70abb5e2f0927c228aed",
+        "path": "test\\macaca_nemestrina\\649b6d96-92d5-11e9-9cae-000d3a74c7de_0498.jpg",
+        "test_class": "macaca_nemestrina",
+        "train_classes": [
+          "macaca_fascicularis"
+        ],
+        "conflicting_label": true
+      },
+      {
+        "sha256": "8016f734ae7a3291f78cb6200d19529e0386942d7950418ad6dc42f8f3a96f98",
+        "path": "test\\macaca_nemestrina\\64e4aba0-92d5-11e9-b400-000d3a74c7de_0101.jpg",
+        "test_class": "macaca_nemestrina",
+        "train_classes": [
+          "macaca_fascicularis"
+        ],
+        "conflicting_label": true
+      },
+      {
+        "sha256": "b6f243ca41131fe1c94ea4f92ce494c74278c90db315fe1b7d7a67950a04ae7b",
+        "path": "test\\macaca_nemestrina\\64e59600-92d5-11e9-a389-000d3a74c7de_0121.jpg",
+        "test_class": "macaca_nemestrina",
+        "train_classes": [
+          "macaca_fascicularis"
+        ],
+        "conflicting_label": true
+      },
+      {
+        "sha256": "5aabab53c2d940a27a7057cb909111b838b4bb404958c4277430ffb47a0da8e5",
+        "path": "test\\macaca_nemestrina\\652a672c-92d5-11e9-9954-000d3a74c7de_1629.jpg",
+        "test_class": "macaca_nemestrina",
+        "train_classes": [
+          "macaca_fascicularis"
+        ],
+        "conflicting_label": true
+      },
+      {
+        "sha256": "60b9d33930dd32a36ca108bda4c0c6b3e316512130973a382123b16c35935137",
+        "path": "test\\macaca_nemestrina\\652b7897-92d5-11e9-9fbb-000d3a74c7de_1653.jpg",
+        "test_class": "macaca_nemestrina",
+        "train_classes": [
+          "macaca_fascicularis"
+        ],
+        "conflicting_label": true
+      },
+      {
+        "sha256": "7c26fcdf435003d3dc67063fa0a6ff1c1a4f249d0d07a2d6a4ba32e2c5cd973c",
+        "path": "test\\macaca_nemestrina\\652de999-92d5-11e9-8a23-000d3a74c7de_1706.jpg",
+        "test_class": "macaca_nemestrina",
+        "train_classes": [
+          "macaca_fascicularis"
+        ],
+        "conflicting_label": true
+      },
+      {
+        "sha256": "e20d5c4beda14d6212e07da68037e03853d295ef3f2e63f8ad8e3e117d18126c",
+        "path": "test\\macaca_fascicularis\\64e547de-92d5-11e9-a809-000d3a74c7de_0114.jpg",
+        "test_class": "macaca_fascicularis",
+        "train_classes": [
+          "macaca_nemestrina"
+        ],
+        "conflicting_label": true
+      },
+      {
+        "sha256": "f1e9ba59776a138019be8462323fff225955d38667ee6bad74e088f40c6f563c",
+        "path": "test\\macaca_fascicularis\\64e547e2-92d5-11e9-b7d2-000d3a74c7de_0116.jpg",
+        "test_class": "macaca_fascicularis",
+        "train_classes": [
+          "macaca_nemestrina"
+        ],
+        "conflicting_label": true
+      },
+      {
+        "sha256": "e753bea6cad67b553c46ecd8fa86d62ed3c6ff4ecd9a62953231d67c816a742a",
+        "path": "test\\macaca_fascicularis\\64e5e41e-92d5-11e9-9efe-000d3a74c7de_0129.jpg",
+        "test_class": "macaca_fascicularis",
+        "train_classes": [
+          "macaca_nemestrina"
+        ],
+        "conflicting_label": true
+      },
+      {
+        "sha256": "37e6cc8160edaeb2b720631e5ff6d1869bbb58b70220e1e861bb308a2c7d002c",
+        "path": "test\\macaca_nemestrina\\65320848-92d5-11e9-9b94-000d3a74c7de_1798.jpg",
+        "test_class": "macaca_nemestrina",
+        "train_classes": [
+          "macaca_nemestrina"
+        ],
+        "conflicting_label": false
+      },
+      {
+        "sha256": "106fcfec71c5e4380a422e6702e275c3df1959f668e2341ac566cb0cc2f5ddd7",
+        "path": "test\\helarctos_malayanus\\5b1586ba-92d5-11e9-a701-000d3a74c7de_1951.jpg",
+        "test_class": "helarctos_malayanus",
+        "train_classes": [
+          "muntiacus_muntjak"
+        ],
+        "conflicting_label": true
+      },
+      {
+        "sha256": "106fcfec71c5e4380a422e6702e275c3df1959f668e2341ac566cb0cc2f5ddd7",
+        "path": "test\\muntiacus_muntjak\\59686ba4-92d5-11e9-b595-000d3a74c7de_0612.jpg",
+        "test_class": "muntiacus_muntjak",
+        "train_classes": [
+          "muntiacus_muntjak"
+        ],
+        "conflicting_label": false
+      },
+      {
+        "sha256": "17f57cea171c541e7b33fff850cedb05b62d24bdb78cbb2a084b3c54eb3be357",
+        "path": "test\\muntiacus_muntjak\\62373932-92d5-11e9-bdd5-000d3a74c7de_1235.jpg",
+        "test_class": "muntiacus_muntjak",
+        "train_classes": [
+          "muntiacus_muntjak"
+        ],
+        "conflicting_label": false
+      }
+    ],
+    "examples": [
+      {
+        "sha256": "b301798a4c71dd380cb99eadec35ef4f5896dd3494057d3112ec8d6dd3d16e18",
+        "files": [
+          {
+            "split": "train",
+            "class_name": "macaca_fascicularis",
+            "path": "train\\macaca_fascicularis\\64910d56-92d5-11e9-a78d-000d3a74c7de_0263.jpg"
+          },
+          {
+            "split": "val",
+            "class_name": "macaca_fascicularis",
+            "path": "val\\macaca_fascicularis\\64bbc6d4-92d5-11e9-bf40-000d3a74c7de_1219.jpg"
+          }
+        ]
+      },
+      {
+        "sha256": "9c052cb0756f8a18c0cad553e44eb8a210a5ea2fda0c0cd9e16095f2caf14606",
+        "files": [
+          {
+            "split": "train",
+            "class_name": "macaca_fascicularis",
+            "path": "train\\macaca_fascicularis\\6491346c-92d5-11e9-a79a-000d3a74c7de_0268.jpg"
+          },
+          {
+            "split": "test",
+            "class_name": "macaca_fascicularis",
+            "path": "test\\macaca_fascicularis\\64bc1508-92d5-11e9-bfce-000d3a74c7de_1225.jpg"
+          }
+        ]
+      },
+      {
+        "sha256": "db7ca7c8b58ddab4b886a673cce0a55e26c56bd56abc8992e84e340b9d8603f9",
+        "files": [
+          {
+            "split": "train",
+            "class_name": "macaca_fascicularis",
+            "path": "train\\macaca_fascicularis\\649245d2-92d5-11e9-868f-000d3a74c7de_0290.jpg"
+          },
+          {
+            "split": "test",
+            "class_name": "macaca_fascicularis",
+            "path": "test\\macaca_fascicularis\\64bd9b98-92d5-11e9-993b-000d3a74c7de_1248.jpg"
+          }
+        ]
+      },
+      {
+        "sha256": "3c7cfb363f6aae4e54ba383294cfdd61b0d7a5ca57a11edb241285d2ac859497",
+        "files": [
+          {
+            "split": "train",
+            "class_name": "macaca_fascicularis",
+            "path": "train\\macaca_fascicularis\\64930923-92d5-11e9-b4a0-000d3a74c7de_0308.jpg"
+          },
+          {
+            "split": "test",
+            "class_name": "macaca_fascicularis",
+            "path": "test\\macaca_fascicularis\\64be85ee-92d5-11e9-a089-000d3a74c7de_1269.jpg"
+          }
+        ]
+      },
+      {
+        "sha256": "fcc9775a96eaeae96f86396b059a08cf348941318960e33f06e696680132316f",
+        "files": [
+          {
+            "split": "train",
+            "class_name": "macaca_fascicularis",
+            "path": "train\\macaca_fascicularis\\64937e62-92d5-11e9-8bfd-000d3a74c7de_0321.jpg"
+          },
+          {
+            "split": "val",
+            "class_name": "macaca_fascicularis",
+            "path": "val\\macaca_fascicularis\\64bf223c-92d5-11e9-b72b-000d3a74c7de_1285.jpg"
+          }
+        ]
+      },
+      {
+        "sha256": "2b111161e269a7ea0aa14b5d894b9581c89642ebc75ffb20e48051ca5e888350",
+        "files": [
+          {
+            "split": "train",
+            "class_name": "macaca_fascicularis",
+            "path": "train\\macaca_fascicularis\\64ba8e5e-92d5-11e9-908c-000d3a74c7de_1190.jpg"
+          },
+          {
+            "split": "test",
+            "class_name": "macaca_fascicularis",
+            "path": "test\\macaca_fascicularis\\648ffbef-92d5-11e9-94c3-000d3a74c7de_0238.jpg"
+          }
+        ]
+      },
+      {
+        "sha256": "1f80731374797b2e035fcfb5a5ee016ec5ed2a8b2dc6e4bd61c364132b5603cd",
+        "files": [
+          {
+            "split": "train",
+            "class_name": "macaca_fascicularis",
+            "path": "train\\macaca_fascicularis\\64bc150c-92d5-11e9-951f-000d3a74c7de_1227.jpg"
+          },
+          {
+            "split": "val",
+            "class_name": "macaca_fascicularis",
+            "path": "val\\macaca_fascicularis\\64915b79-92d5-11e9-8f07-000d3a74c7de_0270.jpg"
+          }
+        ]
+      },
+      {
+        "sha256": "22ff21bb3cdea78a60d353a1ed17d0ae982dbc7690854fbdb95dff8d4a7e6dc7",
+        "files": [
+          {
+            "split": "train",
+            "class_name": "macaca_fascicularis",
+            "path": "train\\macaca_fascicularis\\64bf223e-92d5-11e9-ae69-000d3a74c7de_1286.jpg"
+          },
+          {
+            "split": "val",
+            "class_name": "macaca_fascicularis",
+            "path": "val\\macaca_fascicularis\\6493a561-92d5-11e9-bff4-000d3a74c7de_0324.jpg"
+          }
+        ]
+      },
+      {
+        "sha256": "238c56d5628476994166d2b871d8b937b3033a8d55ea2f79463885324b61a8bb",
+        "files": [
+          {
+            "split": "train",
+            "class_name": "macaca_fascicularis",
+            "path": "train\\macaca_fascicularis\\64c0cfe5-92d5-11e9-820f-000d3a74c7de_1323.jpg"
+          },
+          {
+            "split": "test",
+            "class_name": "macaca_fascicularis",
+            "path": "test\\macaca_fascicularis\\64952c00-92d5-11e9-b17b-000d3a74c7de_0357.jpg"
+          }
+        ]
+      },
+      {
+        "sha256": "553aa9be8d090ccfc6fc8862824e50c2a231411787cf70abb5e2f0927c228aed",
+        "files": [
+          {
+            "split": "train",
+            "class_name": "macaca_fascicularis",
+            "path": "train\\macaca_fascicularis\\64c93459-92d5-11e9-81bf-000d3a74c7de_1521.jpg"
+          },
+          {
+            "split": "test",
+            "class_name": "macaca_nemestrina",
+            "path": "test\\macaca_nemestrina\\649b6d96-92d5-11e9-9cae-000d3a74c7de_0498.jpg"
+          }
+        ]
+      }
+    ]
+  },
+  "class_counts_csv": {
+    "train": {
+      "argusianus argus": 1633,
+      "capricornis sumatraensis": 416,
+      "elephas maximus": 227,
+      "helarctos malayanus": 361,
+      "hystrix brachyura": 924,
+      "macaca fascicularis": 508,
+      "macaca nemestrina": 2538,
+      "martes flavigula": 205,
+      "muntiacus muntjak": 2389,
+      "paguma larvata": 163,
+      "panthera tigris": 211,
+      "rusa unicolor": 287,
+      "sus scrofa": 850,
+      "tapirus indicus": 199
+    },
+    "val": {
+      "argusianus argus": 349,
+      "capricornis sumatraensis": 89,
+      "elephas maximus": 48,
+      "helarctos malayanus": 77,
+      "hystrix brachyura": 198,
+      "macaca fascicularis": 109,
+      "macaca nemestrina": 544,
+      "martes flavigula": 44,
+      "muntiacus muntjak": 511,
+      "paguma larvata": 34,
+      "panthera tigris": 45,
+      "rusa unicolor": 61,
+      "sus scrofa": 182,
+      "tapirus indicus": 42
+    },
+    "test": {
+      "argusianus argus": 351,
+      "capricornis sumatraensis": 90,
+      "elephas maximus": 50,
+      "helarctos malayanus": 79,
+      "hystrix brachyura": 199,
+      "macaca fascicularis": 110,
+      "macaca nemestrina": 545,
+      "martes flavigula": 45,
+      "muntiacus muntjak": 513,
+      "paguma larvata": 36,
+      "panthera tigris": 46,
+      "rusa unicolor": 63,
+      "sus scrofa": 183,
+      "tapirus indicus": 44
+    }
+  },
+  "class_counts_local": {
+    "train": {
+      "argusianus_argus": 1630,
+      "capricornis_sumatraensis": 416,
+      "elephas_maximus": 227,
+      "helarctos_malayanus": 356,
+      "hystrix_brachyura": 924,
+      "macaca_fascicularis": 508,
+      "macaca_nemestrina": 2536,
+      "martes_flavigula": 205,
+      "muntiacus_muntjak": 2365,
+      "paguma_larvata": 163,
+      "panthera_tigris": 204,
+      "rusa_unicolor": 287,
+      "sus_scrofa": 850,
+      "tapirus_indicus": 199
+    },
+    "val": {
+      "argusianus_argus": 349,
+      "capricornis_sumatraensis": 89,
+      "elephas_maximus": 48,
+      "helarctos_malayanus": 77,
+      "hystrix_brachyura": 198,
+      "macaca_fascicularis": 109,
+      "macaca_nemestrina": 544,
+      "martes_flavigula": 44,
+      "muntiacus_muntjak": 505,
+      "paguma_larvata": 34,
+      "panthera_tigris": 44,
+      "rusa_unicolor": 61,
+      "sus_scrofa": 182,
+      "tapirus_indicus": 42
+    },
+    "test": {
+      "argusianus_argus": 351,
+      "capricornis_sumatraensis": 90,
+      "elephas_maximus": 48,
+      "helarctos_malayanus": 79,
+      "hystrix_brachyura": 199,
+      "macaca_fascicularis": 110,
+      "macaca_nemestrina": 545,
+      "martes_flavigula": 45,
+      "muntiacus_muntjak": 509,
+      "paguma_larvata": 36,
+      "panthera_tigris": 45,
+      "rusa_unicolor": 63,
+      "sus_scrofa": 183,
+      "tapirus_indicus": 44
+    }
+  },
+  "missing_from_local": {
+    "train": {
+      "count": 41,
+      "examples": [
+        "3e23268e-92d5-11e9-9891-000d3a74c7de",
+        "5c306adc-92d5-11e9-bb59-000d3a74c7de",
+        "3e348b94-92d5-11e9-9d50-000d3a74c7de",
+        "70949d0a-92d5-11e9-afc1-000d3a74c7de",
+        "5908e70e-92d5-11e9-ba18-000d3a74c7de",
+        "5a5f00f1-92d5-11e9-8950-000d3a74c7de",
+        "5b26ea44-92d5-11e9-b038-000d3a74c7de",
+        "5a5e8d1a-92d5-11e9-8546-000d3a74c7de",
+        "5a603ae0-92d5-11e9-bb29-000d3a74c7de",
+        "5a60b039-92d5-11e9-ad7e-000d3a74c7de"
+      ]
+    },
+    "val": {
+      "count": 7,
+      "examples": [
+        "5a606239-92d5-11e9-aeb6-000d3a74c7de",
+        "5a619a98-92d5-11e9-a998-000d3a74c7de",
+        "5a5f29a0-92d5-11e9-aaee-000d3a74c7de",
+        "5a5e8d18-92d5-11e9-9832-000d3a74c7de",
+        "5a608910-92d5-11e9-8879-000d3a74c7de",
+        "5a606237-92d5-11e9-9fc2-000d3a74c7de",
+        "59385afc-92d5-11e9-b522-000d3a74c7de"
+      ]
+    },
+    "test": {
+      "count": 7,
+      "examples": [
+        "5a603ade-92d5-11e9-acd1-000d3a74c7de",
+        "5a5f299c-92d5-11e9-9bf3-000d3a74c7de",
+        "5a5eb2a3-92d5-11e9-97ab-000d3a74c7de",
+        "5a5f00ef-92d5-11e9-9ca0-000d3a74c7de",
+        "3e93e978-92d5-11e9-b222-000d3a74c7de",
+        "3e2570bb-92d5-11e9-ba98-000d3a74c7de",
+        "5ac340d8-92d5-11e9-84c2-000d3a74c7de"
+      ]
+    }
+  },
+  "prediction_subsets": {
+    "unseen_location": {
+      "samples": 22,
+      "classes_present": 9,
+      "class_counts": {
+        "argusianus_argus": 3,
+        "helarctos_malayanus": 1,
+        "hystrix_brachyura": 4,
+        "macaca_fascicularis": 1,
+        "macaca_nemestrina": 2,
+        "muntiacus_muntjak": 4,
+        "paguma_larvata": 1,
+        "sus_scrofa": 1,
+        "tapirus_indicus": 5
+      },
+      "correct": 18,
+      "accuracy": 0.8181818181818182,
+      "accuracy_wilson_95": [
+        0.6148297802336213,
+        0.9269323397589488
+      ],
+      "unknown": 2,
+      "unknown_rate": 0.09090909090909091,
+      "coverage": 0.9090909090909091,
+      "selective_accuracy": 0.9,
+      "errors": [
+        {
+          "file": "3e019494-92d5-11e9-a758-000d3a74c7de_1430.jpg",
+          "true_label": "argusianus_argus",
+          "raw_label": "sus_scrofa",
+          "predicted_label": "tidak_teridentifikasi",
+          "confidence": 0.453019
+        },
+        {
+          "file": "3e7d05fd-92d5-11e9-b78c-000d3a74c7de_0133.jpg",
+          "true_label": "macaca_fascicularis",
+          "raw_label": "macaca_nemestrina",
+          "predicted_label": "tidak_teridentifikasi",
+          "confidence": 0.202055
+        },
+        {
+          "file": "3f54c85a-92d5-11e9-88bc-000d3a74c7de_0790.jpg",
+          "true_label": "tapirus_indicus",
+          "raw_label": "rusa_unicolor",
+          "predicted_label": "rusa_unicolor",
+          "confidence": 0.992171
+        },
+        {
+          "file": "3fb1403a-92d5-11e9-a561-000d3a74c7de_0821.jpg",
+          "true_label": "tapirus_indicus",
+          "raw_label": "elephas_maximus",
+          "predicted_label": "elephas_maximus",
+          "confidence": 0.661339
+        }
+      ]
+    },
+    "seen_location": {
+      "samples": 2325,
+      "classes_present": 14,
+      "class_counts": {
+        "argusianus_argus": 348,
+        "capricornis_sumatraensis": 90,
+        "elephas_maximus": 48,
+        "helarctos_malayanus": 78,
+        "hystrix_brachyura": 195,
+        "macaca_fascicularis": 109,
+        "macaca_nemestrina": 543,
+        "martes_flavigula": 45,
+        "muntiacus_muntjak": 505,
+        "paguma_larvata": 35,
+        "panthera_tigris": 45,
+        "rusa_unicolor": 63,
+        "sus_scrofa": 182,
+        "tapirus_indicus": 39
+      },
+      "correct": 2024,
+      "accuracy": 0.8705376344086021,
+      "accuracy_wilson_95": [
+        0.8562778212019373,
+        0.8835749880230437
+      ],
+      "unknown": 210,
+      "unknown_rate": 0.09032258064516129,
+      "coverage": 0.9096774193548387,
+      "selective_accuracy": 0.9144208037825059
+    },
+    "exact_duplicate_impact": {
+      "all_test": {
+        "samples": 2347,
+        "classes_present": 14,
+        "class_counts": {
+          "argusianus_argus": 351,
+          "capricornis_sumatraensis": 90,
+          "elephas_maximus": 48,
+          "helarctos_malayanus": 79,
+          "hystrix_brachyura": 199,
+          "macaca_fascicularis": 110,
+          "macaca_nemestrina": 545,
+          "martes_flavigula": 45,
+          "muntiacus_muntjak": 509,
+          "paguma_larvata": 36,
+          "panthera_tigris": 45,
+          "rusa_unicolor": 63,
+          "sus_scrofa": 183,
+          "tapirus_indicus": 44
+        },
+        "correct": 2042,
+        "accuracy": 0.870046868342565,
+        "accuracy_wilson_95": [
+          0.8558359113582558,
+          0.8830484098992887
+        ],
+        "unknown": 212,
+        "unknown_rate": 0.09032807839795484,
+        "coverage": 0.9096719216020451,
+        "selective_accuracy": 0.9142857142857143
+      },
+      "duplicated_in_train": {
+        "samples": 18,
+        "classes_present": 4,
+        "class_counts": {
+          "helarctos_malayanus": 1,
+          "macaca_fascicularis": 8,
+          "macaca_nemestrina": 7,
+          "muntiacus_muntjak": 2
+        },
+        "correct": 9,
+        "accuracy": 0.5,
+        "accuracy_wilson_95": [
+          0.2903070395897999,
+          0.7096929604102
+        ],
+        "unknown": 2,
+        "unknown_rate": 0.1111111111111111,
+        "coverage": 0.8888888888888888,
+        "selective_accuracy": 0.5625
+      },
+      "same_label_duplicates": {
+        "samples": 8,
+        "classes_present": 3,
+        "class_counts": {
+          "macaca_fascicularis": 5,
+          "macaca_nemestrina": 1,
+          "muntiacus_muntjak": 2
+        },
+        "correct": 6,
+        "accuracy": 0.75,
+        "accuracy_wilson_95": [
+          0.40926987910258916,
+          0.9285223111419724
+        ],
+        "unknown": 1,
+        "unknown_rate": 0.125,
+        "coverage": 0.875,
+        "selective_accuracy": 0.8571428571428571
+      },
+      "conflicting_label_duplicates": {
+        "samples": 10,
+        "classes_present": 3,
+        "class_counts": {
+          "helarctos_malayanus": 1,
+          "macaca_fascicularis": 3,
+          "macaca_nemestrina": 6
+        },
+        "correct": 3,
+        "accuracy": 0.3,
+        "accuracy_wilson_95": [
+          0.10778928748621183,
+          0.6032267800204347
+        ],
+        "unknown": 1,
+        "unknown_rate": 0.1,
+        "coverage": 0.9,
+        "selective_accuracy": 0.3333333333333333
+      },
+      "not_duplicated_in_train": {
+        "samples": 2329,
+        "classes_present": 14,
+        "class_counts": {
+          "argusianus_argus": 351,
+          "capricornis_sumatraensis": 90,
+          "elephas_maximus": 48,
+          "helarctos_malayanus": 78,
+          "hystrix_brachyura": 199,
+          "macaca_fascicularis": 102,
+          "macaca_nemestrina": 538,
+          "martes_flavigula": 45,
+          "muntiacus_muntjak": 507,
+          "paguma_larvata": 36,
+          "panthera_tigris": 45,
+          "rusa_unicolor": 63,
+          "sus_scrofa": 183,
+          "tapirus_indicus": 44
+        },
+        "correct": 2033,
+        "accuracy": 0.8729068269643624,
+        "accuracy_wilson_95": [
+          0.8587624800588137,
+          0.885823007442781
+        ],
+        "unknown": 210,
+        "unknown_rate": 0.090167453842851,
+        "coverage": 0.909832546157149,
+        "selective_accuracy": 0.9169419537517697
+      }
+    }
+  }
+}

@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @section('title', 'Beranda')
-@section('meta_description', 'SIMAKSI — Sistem Deteksi & Analisis Konflik Satwa Liar Sumatra. Identifikasi spesies dari foto camera trap dengan kecerdasan buatan.')
+@section('meta_description', 'SIMATRA — Sistem Informasi Deteksi dan Klasifikasi Satwa Liar Sumatera. Identifikasi spesies dari foto camera trap dengan kecerdasan buatan.')
 
 @section('content')
 
@@ -9,9 +9,9 @@
     <x-hero-section />
 
     {{-- 2. Statistik Ringkas --}}
-    <section class="py-16 lg:py-20 bg-white" id="statistik">
+    <section class="py-12 lg:py-24 bg-white" id="statistik">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-6">
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-6 reveal-stagger">
                 <x-stat-card value="{{ $stats['spesies_count'] }}" label="Spesies Terdaftar" suffix="" />
                 <x-stat-card value="{{ $stats['deteksi_count'] }}" label="Foto Teranalisis" suffix="+" />
                 <x-stat-card value="92" label="Akurasi Model" suffix="%" />
@@ -21,14 +21,16 @@
     </section>
 
     {{-- 3. Spesies Unggulan --}}
-    <section class="py-16 lg:py-20 bg-cream-50" id="spesies-unggulan">
+    <section class="py-12 lg:py-24 bg-cream-50" id="spesies-unggulan">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <x-section-heading
-                title="Spesies yang Terdeteksi Sistem"
-                subtitle="Sistem kami mampu mengidentifikasi berbagai spesies satwa liar Sumatra dari foto camera trap menggunakan model deep learning."
-            />
+            <div class="reveal">
+                <x-section-heading
+                    title="Spesies yang Terdeteksi Sistem"
+                    subtitle="Sistem kami mampu mengidentifikasi berbagai spesies satwa liar Sumatra dari foto camera trap menggunakan model deep learning."
+                />
+            </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 reveal-stagger">
                 @foreach ($spesiesUnggulan as $sp)
                     <x-species-card
                         :nama="$sp->nama_umum"
@@ -40,7 +42,7 @@
                 @endforeach
             </div>
 
-            <div class="mt-10 text-center">
+            <div class="mt-10 text-center reveal">
                 <a href="{{ url('/satwa') }}"
                    class="inline-flex items-center gap-2 px-6 py-3 bg-forest-900 text-cream-50
                           font-semibold rounded-xl hover:bg-forest-700 active:scale-95
@@ -55,17 +57,19 @@
     </section>
 
     {{-- 4. Tentang Fitur Utama (2 kolom) --}}
-    <section class="py-16 lg:py-20 bg-white" id="tentang-fitur">
+    <section class="py-12 lg:py-24 bg-white" id="tentang-fitur">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <x-section-heading
-                title="Fitur Utama"
-                subtitle="Dua fitur inti yang mendukung upaya konservasi satwa liar di Sumatra."
-            />
+            <div class="reveal">
+                <x-section-heading
+                    title="Fitur Utama"
+                    subtitle="Dua fitur inti yang mendukung upaya konservasi satwa liar di Sumatra."
+                />
+            </div>
 
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8 reveal-stagger">
 
                 {{-- Fitur 1: Deteksi Foto --}}
-                <div class="group relative bg-gradient-to-br from-forest-900 to-forest-700 rounded-2xl overflow-hidden
+                <div class="reveal group relative bg-gradient-to-br from-forest-900 to-forest-700 rounded-2xl overflow-hidden
                             shadow-md hover:shadow-xl transition-all duration-300 hover:-translate-y-1">
                     <div class="p-8 lg:p-10">
                         <div class="w-14 h-14 bg-canopy-500/20 rounded-xl flex items-center justify-center mb-6
@@ -127,20 +131,20 @@
     </section>
 
     {{-- 5. Tentang Project --}}
-    <section class="py-16 lg:py-20 bg-cream-100" id="tentang-project">
+    <section class="py-12 lg:py-24 bg-cream-100" id="tentang-project">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center">
 
                 {{-- Kiri: Teks --}}
-                <div>
+                <div class="reveal">
                     <x-section-heading
-                        title="Tentang SIMAKSI"
+                        title="Tentang SIMATRA"
                         subtitle=""
                         align="left"
                     />
                     <div class="space-y-4 text-text-500 leading-relaxed">
                         <p>
-                            SIMAKSI (Sistem Deteksi & Analisis Konflik Satwa Liar Sumatra) adalah
+                            SIMATRA (Sistem Informasi Deteksi dan Klasifikasi Satwa Liar Sumatera) adalah
                             capstone project yang mengintegrasikan kecerdasan buatan dengan data
                             ekologi untuk mendukung upaya konservasi di Pulau Sumatra.
                         </p>
@@ -169,7 +173,7 @@
                 </div>
 
                 {{-- Kanan: Visual --}}
-                <div class="relative">
+                <div class="relative reveal">
                     <div class="bg-gradient-to-br from-forest-700 to-canopy-500 rounded-2xl p-8 lg:p-10 shadow-lg">
                         <div class="space-y-6">
                             @php
@@ -204,11 +208,11 @@
     </section>
 
     {{-- CTA akhir halaman (pengganti CTA donasi wildnet.org) --}}
-    <section class="py-16 lg:py-20 bg-forest-900 relative overflow-hidden">
+    <section class="py-12 lg:py-24 bg-forest-900 relative overflow-hidden">
         <div class="absolute top-0 right-0 w-96 h-96 bg-canopy-500/10 rounded-full blur-3xl"></div>
         <div class="absolute bottom-0 left-0 w-80 h-80 bg-earth-400/10 rounded-full blur-3xl"></div>
 
-        <div class="relative max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <div class="relative max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center reveal">
             <h2 class="text-3xl lg:text-4xl font-bold font-heading text-cream-50 mb-4">
                 Siap Menganalisis Foto Camera Trap?
             </h2>
@@ -229,76 +233,4 @@
 
 @endsection
 
-@push('scripts')
-<script>
-    /* === Stat Card Count-Up Animation === */
-    document.addEventListener('DOMContentLoaded', function () {
-        const statNumbers = document.querySelectorAll('.stat-number');
 
-        const observer = new IntersectionObserver(function (entries) {
-            entries.forEach(function (entry) {
-                if (entry.isIntersecting) {
-                    const el = entry.target;
-                    const target = parseInt(el.getAttribute('data-target'), 10);
-                    animateCount(el, target);
-                    observer.unobserve(el);
-                }
-            });
-        }, { threshold: 0.5 });
-
-        statNumbers.forEach(function (el) {
-            observer.observe(el);
-        });
-
-        function animateCount(el, target) {
-            const duration = 1500;
-            const start = 0;
-            const startTime = performance.now();
-
-            function update(currentTime) {
-                const elapsed = currentTime - startTime;
-                const progress = Math.min(elapsed / duration, 1);
-                const eased = 1 - Math.pow(1 - progress, 3);
-                const current = Math.floor(start + (target - start) * eased);
-
-                el.textContent = current.toLocaleString('id-ID');
-
-                if (progress < 1) {
-                    requestAnimationFrame(update);
-                } else {
-                    el.textContent = target.toLocaleString('id-ID');
-                }
-            }
-
-            requestAnimationFrame(update);
-        }
-    });
-
-    /* === Scroll Reveal Animation === */
-    document.addEventListener('DOMContentLoaded', function () {
-        const revealElements = document.querySelectorAll('section > div');
-
-        const revealObserver = new IntersectionObserver(function (entries) {
-            entries.forEach(function (entry) {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('revealed');
-                    revealObserver.unobserve(entry.target);
-                }
-            });
-        }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
-
-        revealElements.forEach(function (el) {
-            el.style.opacity = '0';
-            el.style.transform = 'translateY(20px)';
-            el.style.transition = 'opacity 0.6s ease-out, transform 0.6s ease-out';
-            revealObserver.observe(el);
-        });
-    });
-</script>
-<style>
-    .revealed {
-        opacity: 1 !important;
-        transform: translateY(0) !important;
-    }
-</style>
-@endpush

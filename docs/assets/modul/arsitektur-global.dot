@@ -1,0 +1,67 @@
+digraph arsitektur {
+  graph [rankdir=LR, bgcolor="white", pad="0.35", nodesep="0.32", ranksep="0.55", fontname="Arial", fontsize=11];
+  node [shape=box, style="rounded,filled", fontname="Arial", fontsize=10, color="#9bb5a3", penwidth=1.2, margin="0.12,0.08"];
+  edge [color="#56745f", arrowsize=0.7, penwidth=1.1, fontname="Arial", fontsize=9];
+
+  subgraph cluster_input {
+    label="INPUT"; fontsize=12; fontcolor="#1f3d2b"; style="rounded,dashed"; color="#b8c9bb";
+    foto [label="Foto camera trap\nJPG / PNG", fillcolor="#eef4ee"];
+    konflik [label="Data konflik\nBKSDA, KLHK, media", fillcolor="#eef4ee"];
+    habitat [label="Titik habitat\nGBIF", fillcolor="#eef4ee"];
+    mapbiomas [label="Citra tutupan lahan\nMapBiomas", fillcolor="#eef4ee"];
+  }
+
+  subgraph cluster_presentation {
+    label="PRESENTASI"; fontsize=12; fontcolor="#1f3d2b"; style="rounded,dashed"; color="#b8c9bb";
+    laravel [label="Aplikasi Laravel 13\nBlade + Tailwind + Alpine.js\nLeaflet.js", fillcolor="#dcebdd"];
+  }
+
+  subgraph cluster_service {
+    label="LAYANAN"; fontsize=12; fontcolor="#1f3d2b"; style="rounded,dashed"; color="#b8c9bb";
+    detapi [label="Detection API\nFastAPI :8002", fillcolor="#f6ecd9"];
+    geesvc [label="GEE Service\nFastAPI :8003", fillcolor="#f6ecd9"];
+  }
+
+  subgraph cluster_intelligence {
+    label="MESIN ANALISIS"; fontsize=12; fontcolor="#1f3d2b"; style="rounded,dashed"; color="#b8c9bb";
+    mega [label="MegaDetector V6\nMDV6-yolov9-e", fillcolor="#f3e5c8"];
+    resnet [label="ResNet-50\n14 kelas", fillcolor="#f3e5c8"];
+    dbscan [label="DBSCAN + Haversine\nclustering konflik", fillcolor="#f3e5c8"];
+    pixel [label="MapBiomas\npixel classification", fillcolor="#f3e5c8"];
+  }
+
+  subgraph cluster_storage {
+    label="PENYIMPANAN"; fontsize=12; fontcolor="#1f3d2b"; style="rounded,dashed"; color="#b8c9bb";
+    mysql [label="MySQL\nspecies · detections\nconflict_incidents\nhabitat_occurrences", fillcolor="#e8ece9"];
+    storage [label="Storage publik\nfoto deteksi", fillcolor="#e8ece9"];
+  }
+
+  subgraph cluster_output {
+    label="OUTPUT"; fontsize=12; fontcolor="#1f3d2b"; style="rounded,dashed"; color="#b8c9bb";
+    hasil [label="Hasil deteksi\nspesies + confidence", fillcolor="#eef4ee"];
+    peta [label="Peta konflik\n+ tutupan lahan", fillcolor="#eef4ee"];
+    laporan [label="Ekspor CSV\ncetak PDF", fillcolor="#eef4ee"];
+  }
+
+  foto -> laravel;
+  konflik -> laravel;
+  habitat -> laravel;
+  mapbiomas -> geesvc;
+
+  laravel -> detapi [label="HTTP multipart"];
+  laravel -> geesvc [label="HTTP + cache"];
+  detapi -> mega;
+  mega -> resnet [label="foto utuh + bbox"];
+  resnet -> detapi;
+  geesvc -> pixel;
+  pixel -> geesvc;
+  laravel -> dbscan [label="script terjadwal"];
+  dbscan -> mysql;
+  laravel -> mysql;
+  laravel -> storage;
+  laravel -> hasil;
+  laravel -> peta;
+  laravel -> laporan;
+  hasil -> mysql [style=dashed, color="#9bb5a3"];
+  peta -> mysql [style=dashed, color="#9bb5a3"];
+}

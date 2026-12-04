@@ -100,3 +100,162 @@ a, button, input, select, textarea {
 ::-webkit-scrollbar-thumb:hover {
     background: var(--color-forest-900);
 }
+
+/* ============================================
+   Scroll Reveal (design.md: 600ms ease-out)
+   ============================================ */
+.reveal {
+    opacity: 0;
+    transform: translateY(32px);
+    transition: opacity 600ms ease-out, transform 600ms ease-out;
+    will-change: opacity, transform;
+}
+
+.reveal.revealed {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Stagger delays for grid children */
+.reveal-stagger > .reveal:nth-child(1) { transition-delay: 0ms; }
+.reveal-stagger > .reveal:nth-child(2) { transition-delay: 80ms; }
+.reveal-stagger > .reveal:nth-child(3) { transition-delay: 160ms; }
+.reveal-stagger > .reveal:nth-child(4) { transition-delay: 240ms; }
+.reveal-stagger > .reveal:nth-child(5) { transition-delay: 320ms; }
+.reveal-stagger > .reveal:nth-child(6) { transition-delay: 400ms; }
+.reveal-stagger > .reveal:nth-child(7) { transition-delay: 480ms; }
+.reveal-stagger > .reveal:nth-child(8) { transition-delay: 560ms; }
+
+/* ============================================
+   Skeleton Shimmer (design.md: 1200ms)
+   ============================================ */
+@keyframes shimmer {
+    from { background-position: -400px 0; }
+    to   { background-position: 400px 0; }
+}
+
+.skeleton {
+    background: linear-gradient(
+        90deg,
+        var(--color-cream-100) 25%,
+        var(--color-cream-50) 50%,
+        var(--color-cream-100) 75%
+    );
+    background-size: 800px 100%;
+    animation: shimmer 1200ms ease-in-out infinite;
+    border-radius: 8px;
+}
+
+/* ============================================
+   Spinner (design.md: 800ms linear infinite)
+   ============================================ */
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+.spinner {
+    width: 24px;
+    height: 24px;
+    border: 3px solid var(--color-cream-100);
+    border-top-color: var(--color-canopy-500);
+    border-radius: 50%;
+    animation: spin 800ms linear infinite;
+}
+
+.spinner-sm {
+    width: 16px;
+    height: 16px;
+    border-width: 2px;
+}
+
+.spinner-lg {
+    width: 40px;
+    height: 40px;
+    border-width: 4px;
+}
+
+/* ============================================
+   Toast Notification (design.md)
+   ============================================ */
+@keyframes toast-in {
+    from { opacity: 0; transform: translateY(-16px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes toast-out {
+    from { opacity: 1; transform: translateY(0); }
+    to   { opacity: 0; transform: translateY(-16px); }
+}
+
+.toast-container {
+    position: fixed;
+    top: 96px;
+    right: 24px;
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    pointer-events: none;
+}
+
+.toast {
+    pointer-events: auto;
+    background: #FFFFFF;
+    border: 1px solid var(--color-cream-100);
+    border-radius: 12px;
+    padding: 12px 18px;
+    box-shadow: var(--shadow-medium);
+    font-family: var(--font-body);
+    font-size: 14px;
+    color: var(--color-text-900);
+    animation: toast-in 250ms ease-out forwards;
+    max-width: 380px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.toast.toast-exit {
+    animation: toast-out 200ms ease-in forwards;
+}
+
+.toast-success { border-left: 4px solid var(--color-canopy-500); }
+.toast-error   { border-left: 4px solid var(--color-alert-500); }
+.toast-info    { border-left: 4px solid var(--color-surface-accent); }
+
+/* ============================================
+   Navbar Scroll Effect
+   ============================================ */
+#main-navbar {
+    transition: background-color 300ms ease, box-shadow 300ms ease, backdrop-filter 300ms ease;
+}
+
+#main-navbar.scrolled {
+    background-color: rgba(27, 58, 43, 0.92);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow: 0 4px 14px rgba(27, 58, 43, 0.18);
+}
+
+/* ============================================
+   Confidence Bar Animation (design.md: 1000ms)
+   ============================================ */
+.confidence-bar-fill {
+    width: 0%;
+    transition: width 1000ms ease-out;
+}
+
+/* ============================================
+   Reduced Motion
+   ============================================ */
+@media (prefers-reduced-motion: reduce) {
+    .reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+    .skeleton { animation: none; }
+    .spinner { animation-duration: 0s; }
+    .toast { animation: none; }
+    .confidence-bar-fill { transition: none; }
+}

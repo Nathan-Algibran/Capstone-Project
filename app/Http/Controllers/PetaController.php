@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\ConflictIncident;
+use App\Models\HabitatOccurrence;
 use App\Models\Species;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cache;
@@ -40,7 +41,6 @@ class PetaController extends Controller
                 'sumber' => $c->sumber,
                 'deskripsi' => $c->deskripsi,
                 'spesies' => $c->species?->nama_umum ?? 'Tidak diketahui',
-                'land_class' => $c->land_class_label,
                 'cluster_id' => $c->cluster_id,
             ];
         })->values();
@@ -54,6 +54,28 @@ class PetaController extends Controller
         // Ambil legenda dari GEE Service
         $geeLegend = $this->fetchGeeLegend();
 
+        // Ambil titik habitat dari GBIF (kumulatif s/d tahun yang dipilih)
+        // Habitat bersifat persisten: record tahun lama tetap relevan
+        $habitatQuery = HabitatOccurrence::with('species');
+        if ($request->filled('species')) {
+            $habitatQuery->where('species_id', $request->input('species'));
+        }
+        $habitatQuery->where(function ($q) use ($year) {
+            $q->where('year', '<=', $year)
+              ->orWhereNull('year')
+              ->orWhere('year', 0);
+        });
+        $habitatMarkers = $habitatQuery->get()->map(function ($h) {
+            return [
+                'lat' => (float) $h->lat,
+                'lng' => (float) $h->lng,
+                'spesies' => $h->species?->nama_umum ?? 'Tidak diketahui',
+                'year' => $h->year,
+                'basis' => $h->basis,
+                'locality' => $h->locality,
+            ];
+        })->values();
+
         return view('pages.peta-biomassa', compact(
             'speciesList',
             'mapData',
@@ -61,6 +83,7 @@ class PetaController extends Controller
             'clusterCircles',
             'geeData',
             'geeLegend',
+            'habitatMarkers',
             'year',
         ));
     }
@@ -239,7 +262,6 @@ class PetaController extends Controller
                 'Lokasi',
                 'Latitude',
                 'Longitude',
-                'Kelas Lahan',
                 'Sumber',
                 'Deskripsi',
             ]);
@@ -253,7 +275,6 @@ class PetaController extends Controller
                     $c->lokasi_nama,
                     $c->lokasi_lat,
                     $c->lokasi_lng,
-                    $c->land_class_label ?? '-',
                     $c->sumber,
                     $c->deskripsi,
                 ]);

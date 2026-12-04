@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #f7f3e8; font-family: "Segoe UI", Arial, sans-serif; color: #24312a; }
+  .nav { background: #1f3d2b; color: #f7f3e8; height: 70px; display: flex; align-items: center; justify-content: space-between; padding: 0 62px; }
+  .brand { font-family: Georgia, serif; font-size: 23px; letter-spacing: 1.6px; font-weight: bold; }
+  .nav-links { display: flex; gap: 26px; font-size: 12px; color: #dbe7dc; }
+  .nav-links span.active { color: #e5c77d; border-bottom: 2px solid #e5c77d; padding-bottom: 5px; }
+  .subhead { background: #1f3d2b; color: #f7f3e8; padding: 30px 62px 56px; }
+  .crumbs { font-size: 11px; color: #a9c0ad; margin-bottom: 12px; letter-spacing: .3px; }
+  .subhead h1 { font-family: Georgia, serif; font-size: 34px; margin: 0 0 8px; }
+  .subhead p { color: #c9d8ca; margin: 0; font-size: 13px; }
+  .wrap { max-width: 1210px; margin: -34px auto 0; padding: 0 24px 42px; }
+  .grid { display: grid; grid-template-columns: 1.05fr 1fr; gap: 22px; }
+  .card { background: #fffdf8; border: 1px solid #e4ddca; border-radius: 15px; box-shadow: 0 14px 35px rgba(31,61,43,.08); overflow: hidden; }
+  .photo { height: 292px; background: linear-gradient(145deg, #294d34 0%, #476b4d 44%, #b8a467 100%); position: relative; }
+  .photo:before { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 95px; background: linear-gradient(180deg, transparent, rgba(15,35,22,.58)); }
+  .photo .label { position: absolute; left: 16px; bottom: 14px; color: #f7f3e8; font-size: 10px; letter-spacing: 1px; text-transform: uppercase; }
+  .photo .frame { position: absolute; left: 46%; top: 30%; width: 125px; height: 95px; border: 2px solid rgba(229,199,125,.9); border-radius: 4px; }
+  .photo .frame:after { content: "panthera_tigris  0,9997"; position: absolute; left: -2px; top: -24px; background: #e5c77d; color: #1f3d2b; font-size: 9px; font-weight: 700; padding: 4px 8px; border-radius: 3px; white-space: nowrap; }
+  .card-body { padding: 24px 26px 26px; }
+  .eyebrow { color: #b08d57; font-size: 9px; font-weight: 700; letter-spacing: 1.7px; text-transform: uppercase; margin-bottom: 8px; }
+  .card h2 { font-family: Georgia, serif; color: #1f3d2b; font-size: 27px; margin: 0 0 4px; }
+  .latin { font-style: italic; color: #6d776f; font-size: 12px; margin-bottom: 17px; }
+  .status { display: inline-block; background: #f5e8df; color: #a34d37; border: 1px solid #e7c9be; border-radius: 999px; padding: 5px 12px; font-size: 9px; font-weight: 700; letter-spacing: .7px; text-transform: uppercase; }
+  .conf { margin-top: 19px; }
+  .confline { display: flex; justify-content: space-between; font-size: 10px; color: #6d776f; margin-bottom: 7px; }
+  .bar { height: 8px; background: #e8e4d7; border-radius: 999px; overflow: hidden; }
+  .bar span { display: block; height: 100%; width: 99.97%; background: linear-gradient(90deg, #4f7c5b, #8ea86a); border-radius: 999px; }
+  .actions { display: flex; gap: 9px; margin-top: 20px; }
+  .btn { border-radius: 8px; padding: 9px 14px; font-size: 10px; font-weight: 600; }
+  .btn.primary { background: #4f7c5b; color: #fff; }
+  .btn.ghost { border: 1px solid #d7ddcf; color: #45534a; }
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 20px; }
+  .stat { background: #fffdf8; border: 1px solid #e4ddca; border-radius: 12px; padding: 15px 17px; }
+  .stat .k { font-size: 9px; color: #7a847b; text-transform: uppercase; letter-spacing: .6px; }
+  .stat .v { font-family: Georgia, serif; font-size: 24px; color: #1f3d2b; margin-top: 5px; }
+  .mapcard { margin-top: 20px; }
+  .maphead { display: flex; align-items: center; justify-content: space-between; padding: 15px 20px; border-bottom: 1px solid #e8e2d2; }
+  .maphead h3 { font-family: Georgia, serif; color: #1f3d2b; font-size: 16px; margin: 0; }
+  .maphead span { font-size: 9px; color: #7a847b; }
+  .map { height: 190px; background: #dce8d7; position: relative; overflow: hidden; }
+  .map:before { content: ""; position: absolute; width: 360px; height: 210px; left: 130px; top: -40px; background: #c8dbc3; border-radius: 46% 54% 62% 38%; transform: rotate(-12deg); }
+  .map:after { content: ""; position: absolute; width: 280px; height: 160px; right: -50px; bottom: -50px; background: #b7d0b1; border-radius: 50%; }
+  .river { position: absolute; left: 0; right: 0; top: 100px; height: 7px; background: #9fc4cd; transform: rotate(-5deg); opacity: .8; }
+  .dot { position: absolute; width: 8px; height: 8px; background: #c44b3c; border: 2px solid #fff; border-radius: 50%; box-shadow: 0 1px 4px rgba(0,0,0,.25); }
+  .dot.a { left: 255px; top: 62px; } .dot.b { left: 345px; top: 92px; } .dot.c { left: 430px; top: 76px; } .dot.d { left: 555px; top: 118px; } .dot.e { left: 700px; top: 82px; }
+  .legend { position: absolute; right: 10px; bottom: 10px; background: rgba(255,253,248,.92); border: 1px solid #d8dfd6; border-radius: 6px; padding: 7px 9px; font-size: 8px; color: #45534a; line-height: 1.7; }
+  .legend i { display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: 5px; }
+</style>
+</head>
+<body>
+  <div class="nav">
+    <div class="brand">SIMAKSI</div>
+    <div class="nav-links"><span>Beranda</span><span>Satwa Liar</span><span class="active">Deteksi</span><span>Peta Konflik</span><span>Tentang</span></div>
+  </div>
+  <div class="subhead">
+    <div class="crumbs">Beranda &nbsp;/&nbsp; Deteksi &nbsp;/&nbsp; <span style="color:#e5c77d">Hasil Analisis</span></div>
+    <h1>Hasil Analisis Foto</h1>
+    <p>Ringkasan spesies, tingkat keyakinan model, dan konteks konflik di sekitar habitat.</p>
+  </div>
+  <div class="wrap">
+    <div class="grid">
+      <div class="card">
+        <div class="photo"><div class="frame"></div><div class="label">Foto Camera Trap</div></div>
+        <div class="card-body">
+          <div class="eyebrow">Spesies Terdeteksi</div>
+          <h2>Harimau Sumatra</h2>
+          <div class="latin">Panthera tigris sumatrae</div>
+          <span class="status">Kritis · IUCN</span>
+          <div class="conf">
+            <div class="confline"><span>Keyakinan klasifikasi</span><strong>99,97%</strong></div>
+            <div class="bar"><span></span></div>
+          </div>
+          <div class="actions"><span class="btn primary">Lihat Profil Spesies</span><span class="btn ghost">Cetak Laporan</span></div>
+        </div>
+      </div>
+      <div>
+        <div class="card"><div class="card-body">
+          <div class="eyebrow">Konteks Konservasi</div>
+          <h2 style="font-size:22px">Harimau Sumatra</h2>
+          <p style="font-size:11.5px;line-height:1.7;color:#5d6a60;margin:4px 0 0">Populasi tersisa sangat kecil dan terfragmentasi. Konflik dengan manusia umumnya dipicu oleh penyempitan habitat, perburuan, dan berkurangnya mangsa.</p>
+        </div></div>
+        <div class="stats">
+          <div class="stat"><div class="k">Konflik Tercatat</div><div class="v">18</div></div>
+          <div class="stat"><div class="k">Lokasi Terbanyak</div><div class="v" style="font-size:16px;line-height:1.25">Taman Nasional<br>Way Kambas</div></div>
+          <div class="stat"><div class="k">Kejadian Terakhir</div><div class="v" style="font-size:16px">12 Okt 2026</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="card mapcard">
+      <div class="maphead"><h3>Sebaran Konflik dan Tutupan Lahan</h3><span>MapBiomas 2024 · Overlay GEE</span></div>
+      <div class="map">
+        <div class="river"></div>
+        <span class="dot a"></span><span class="dot b"></span><span class="dot c"></span><span class="dot d"></span><span class="dot e"></span>
+        <div class="legend"><div><i style="background:#c44b3c"></i>Titik konflik</div><div><i style="background:#4f7c5b"></i>Hutan</div><div><i style="background:#b08d57"></i>Pertanian</div></div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

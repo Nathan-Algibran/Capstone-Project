@@ -1,0 +1,24 @@
+digraph pipeline {
+  graph [rankdir=LR, bgcolor="white", pad="0.3", nodesep="0.28", ranksep="0.38", fontname="Arial", fontsize=10];
+  node [shape=box, style="rounded,filled", fontname="Arial", fontsize=9.5, color="#9bb5a3", penwidth=1.1, margin="0.12,0.07"];
+  edge [color="#56745f", arrowsize=0.7, penwidth=1.1, fontname="Arial", fontsize=8.5];
+
+  img [label="Foto masuk\nPIL Image", fillcolor="#eef4ee"];
+  rgb [label="convert('RGB')", fillcolor="#eef4ee"];
+  det [label="MegaDetector V6\nMDV6-yolov9-e", fillcolor="#f3e5c8"];
+  filter [label="Filter bbox\nclass_id = 0\ndan conf ≥ 0,1", fillcolor="#f6ecd9"];
+  tf [label="Transformasi\nResize 256\nCenterCrop 224\nToTensor\nNormalize ImageNet", fillcolor="#f6ecd9"];
+  cnn [label="ResNet-50\n14 logit", fillcolor="#f3e5c8"];
+  soft [label="Softmax\nconfidence + pred_idx", fillcolor="#f3e5c8"];
+  thr [label="confidence\n≥ 0,5?", shape=diamond, fillcolor="#f6ecd9", height=0.85, width=1.65];
+  out1 [label="label spesies", fillcolor="#e3efdf"];
+  out2 [label="tidak_teridentifikasi", fillcolor="#f7dede"];
+  json [label="Response JSON\nbbox · detection_confidence\nspecies · classification_confidence", fillcolor="#dcebdd"];
+
+  img -> rgb -> det -> filter -> tf -> cnn -> soft -> thr;
+  thr -> out1 [label="ya"];
+  thr -> out2 [label="tidak"];
+  out1 -> json;
+  out2 -> json;
+  det -> json [label="bbox + detection conf", style=dashed, color="#9bb5a3"];
+}

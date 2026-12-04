@@ -48,7 +48,7 @@
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8">
 
                 {{-- Foto yang diupload --}}
-                <div class="bg-white rounded-2xl overflow-hidden shadow-sm border border-cream-100">
+                <div class="reveal bg-white rounded-2xl overflow-hidden shadow-sm border border-cream-100">
                     <div class="px-5 py-3 bg-cream-50 border-b border-cream-100">
                         <p class="text-sm font-semibold text-forest-900">Foto Camera Trap</p>
                     </div>
@@ -89,11 +89,13 @@
     @if ($detection->species)
         <section class="py-10 lg:py-14 bg-white" id="peta-habitat">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="reveal">
                 <x-section-heading
                     title="Peta Habitat & Titik Konflik"
                     subtitle="Lokasi habitat alami {{ $detection->species->nama_umum }} di Sumatra dan titik-titik kejadian konflik manusia-satwa."
                     align="left"
                 />
+            </div>
 
                 <x-map-container
                     mapId="habitat-map"
@@ -118,16 +120,16 @@
                 />
 
                 {{-- Stats ringkas --}}
-                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8">
-                    <div class="bg-white rounded-xl p-5 border border-cream-100 shadow-sm">
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8 reveal-stagger">
+                    <div class="reveal bg-white rounded-xl p-5 border border-cream-100 shadow-sm">
                         <p class="text-3xl font-bold font-heading text-forest-900">{{ $conflictStats['total'] }}</p>
                         <p class="text-sm text-text-500 mt-1">Total Kejadian Tercatat</p>
                     </div>
-                    <div class="bg-white rounded-xl p-5 border border-cream-100 shadow-sm">
+                    <div class="reveal bg-white rounded-xl p-5 border border-cream-100 shadow-sm">
                         <p class="text-lg font-bold font-heading text-forest-900 truncate">{{ $conflictStats['lokasi_terbanyak'] }}</p>
                         <p class="text-sm text-text-500 mt-1">Lokasi Paling Sering</p>
                     </div>
-                    <div class="bg-white rounded-xl p-5 border border-cream-100 shadow-sm">
+                    <div class="reveal bg-white rounded-xl p-5 border border-cream-100 shadow-sm">
                         <p class="text-lg font-bold font-heading text-forest-900">{{ $conflictStats['terakhir'] }}</p>
                         <p class="text-sm text-text-500 mt-1">Kejadian Terakhir</p>
                     </div>
@@ -135,7 +137,7 @@
 
                 {{-- Tabel kejadian --}}
                 @if ($conflictData->isNotEmpty())
-                    <div class="bg-white rounded-2xl shadow-sm border border-cream-100 overflow-hidden">
+                    <div class="reveal bg-white rounded-2xl shadow-sm border border-cream-100 overflow-hidden">
                         <div class="overflow-x-auto">
                             <table class="w-full text-left" id="conflict-table">
                                 <thead>
@@ -173,7 +175,7 @@
 
     {{-- CTA Bawah --}}
     <section class="py-10 lg:py-14 bg-white">
-        <div class="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <div class="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8 text-center reveal">
             <a href="{{ url('/deteksi') }}"
                class="inline-flex items-center gap-2 px-8 py-3.5 bg-canopy-500 text-cream-50
                       font-semibold rounded-xl hover:bg-forest-700 active:scale-95

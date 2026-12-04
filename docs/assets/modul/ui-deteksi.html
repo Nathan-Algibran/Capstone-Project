@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #f7f3e8; font-family: "Segoe UI", Arial, sans-serif; color: #24312a; }
+  .nav { background: #1f3d2b; color: #f7f3e8; height: 76px; display: flex; align-items: center; justify-content: space-between; padding: 0 70px; }
+  .brand { font-family: Georgia, serif; font-size: 25px; letter-spacing: 1.8px; font-weight: bold; }
+  .brand small { display: block; font-family: "Segoe UI", Arial, sans-serif; font-size: 8px; letter-spacing: 1.3px; color: #bcd0bf; margin-top: 1px; }
+  .nav-links { display: flex; gap: 30px; font-size: 13px; color: #dbe7dc; }
+  .nav-links span.active { color: #e5c77d; border-bottom: 2px solid #e5c77d; padding-bottom: 6px; }
+  .hero { background: #1f3d2b; color: #f7f3e8; text-align: center; padding: 74px 20px 92px; position: relative; overflow: hidden; }
+  .hero:before { content: ""; position: absolute; left: -80px; bottom: -120px; width: 430px; height: 430px; border-radius: 50%; background: rgba(79,124,91,.18); }
+  .hero:after { content: ""; position: absolute; right: -70px; top: -100px; width: 330px; height: 330px; border-radius: 50%; background: rgba(229,199,125,.10); }
+  .hero h1 { font-family: Georgia, serif; font-size: 48px; margin: 0 0 16px; letter-spacing: .3px; position: relative; }
+  .hero p { font-size: 17px; color: #c9d8ca; max-width: 690px; margin: 0 auto; line-height: 1.6; position: relative; }
+  .content { max-width: 880px; margin: -44px auto 0; position: relative; padding: 0 24px 60px; }
+  .card { background: #fffdf8; border: 1px solid #e4ddca; border-radius: 18px; box-shadow: 0 18px 45px rgba(31,61,43,.10); padding: 38px; }
+  .drop { border: 2px dashed #9eb8a3; border-radius: 15px; background: #fbfaf4; text-align: center; padding: 38px 20px 32px; }
+  .icon { width: 58px; height: 58px; margin: 0 auto 16px; border-radius: 15px; background: #e7f0e8; display: flex; align-items: center; justify-content: center; }
+  .icon svg { width: 28px; height: 28px; stroke: #4f7c5b; fill: none; stroke-width: 1.8; }
+  .drop h2 { font-family: Georgia, serif; font-size: 23px; color: #1f3d2b; margin: 0 0 8px; }
+  .drop p { margin: 0; color: #6d776f; font-size: 13px; }
+  .formats { display: inline-flex; gap: 8px; margin-top: 18px; }
+  .pill { border: 1px solid #d8dfd6; background: #fff; border-radius: 999px; padding: 5px 12px; font-size: 10px; color: #5c6a60; letter-spacing: .4px; }
+  .btn { display: inline-block; margin-top: 24px; background: #4f7c5b; color: #fffdf8; border-radius: 10px; padding: 13px 34px; font-size: 13px; font-weight: 600; letter-spacing: .3px; }
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 26px; }
+  .step { background: #fffdf8; border: 1px solid #e4ddca; border-radius: 14px; padding: 20px; }
+  .step .num { font-family: Georgia, serif; font-size: 24px; color: #b08d57; margin-bottom: 8px; }
+  .step h3 { font-family: Georgia, serif; color: #1f3d2b; font-size: 15px; margin: 0 0 6px; }
+  .step p { color: #6d776f; font-size: 11px; line-height: 1.55; margin: 0; }
+</style>
+</head>
+<body>
+  <div class="nav">
+    <div class="brand">SIMAKSI<small>SISTEM INFORMASI MONITORING KONFLIK SATWA</small></div>
+    <div class="nav-links"><span>Beranda</span><span>Satwa Liar</span><span class="active">Deteksi</span><span>Peta Konflik</span><span>Tentang</span></div>
+  </div>
+  <div class="hero">
+    <h1>Deteksi Satwa Liar</h1>
+    <p>Unggah foto camera trap dan biarkan sistem AI mengidentifikasi spesies satwa liar Sumatra secara otomatis.</p>
+  </div>
+  <div class="content">
+    <div class="card">
+      <div class="drop">
+        <div class="icon">
+          <svg viewBox="0 0 24 24"><path d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5m-13.5-9L12 3m0 0 4.5 4.5M12 3v13.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <h2>Seret foto ke sini atau klik untuk memilih</h2>
+        <p>Foto camera trap dari berbagai jenis kamera, siang maupun malam.</p>
+        <div class="formats"><span class="pill">JPG</span><span class="pill">JPEG</span><span class="pill">PNG</span><span class="pill">MAKS. 10 MB</span></div><br>
+        <span class="btn">Analisis Foto</span>
+      </div>
+    </div>
+    <div class="steps">
+      <div class="step"><div class="num">01</div><h3>Unggah Foto</h3><p>Pilih satu foto camera trap. Sistem menerima JPG, JPEG, dan PNG hingga 10 MB.</p></div>
+      <div class="step"><div class="num">02</div><h3>Deteksi &amp; Klasifikasi</h3><p>MegaDetector mencari hewan, lalu ResNet-50 memperkirakan spesiesnya.</p></div>
+      <div class="step"><div class="num">03</div><h3>Analisis Hasil</h3><p>Lihat spesies, tingkat keyakinan, peta konflik, dan unduh laporan.</p></div>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,45 @@
+digraph alur {
+  graph [rankdir=LR, bgcolor="white", pad="0.2", nodesep="0.20", ranksep="0.40", fontname="Arial", fontsize=9, size="5.4,5.4", compound=true];
+  node [shape=box, style="rounded,filled", fontname="Arial", fontsize=8.0, color="#9bb5a3", penwidth=1.0, margin="0.09,0.045"];
+  edge [color="#56745f", arrowsize=0.55, penwidth=1.0, fontname="Arial", fontsize=7.2];
+
+  subgraph cluster_a {
+    label="1. UNGGAH & VALIDASI"; fontsize=9; fontcolor="#1f3d2b"; style="rounded,dashed"; color="#b8c9bb"; margin=8;
+    start [label="Pengguna membuka /deteksi", shape=oval, fillcolor="#dcebdd"];
+    pilih [label="Pilih / seret foto\nJPG, JPEG, PNG ≤ 10 MB", fillcolor="#eef4ee"];
+    validasi [label="Validasi Laravel\nrequired · image · mimes · max", shape=diamond, fillcolor="#f6ecd9", height=0.7, width=1.7];
+    tolak [label="Pesan error validasi", fillcolor="#f7dede"];
+    simpan [label="Simpan foto ke storage\n& panggil Detection API", fillcolor="#eef4ee"];
+    start -> pilih -> validasi;
+    validasi -> tolak [label="tidak valid"];
+    validasi -> simpan [label="valid"];
+  }
+
+  subgraph cluster_b {
+    label="2. DETEKSI, KLASIFIKASI & HASIL"; fontsize=9; fontcolor="#1f3d2b"; style="rounded,dashed"; color="#b8c9bb"; margin=8;
+    api [label="POST /predict\nDetection API", fillcolor="#eef4ee"];
+    mega [label="MegaDetector V6\nfilter class 0, conf ≥ 0,1", fillcolor="#f3e5c8"];
+    ada [label="Ada deteksi?", shape=diamond, fillcolor="#f6ecd9", height=0.6, width=1.4];
+    kosong [label="num_detections = 0", fillcolor="#f7dede"];
+    klasifikasi [label="ResNet-50\nklasifikasi foto utuh", fillcolor="#f3e5c8"];
+    ambang [label="Confidence ≥ 0,5?", shape=diamond, fillcolor="#f6ecd9", height=0.6, width=1.5];
+    unknown [label="tidak_teridentifikasi", fillcolor="#f7dede"];
+    gagal [label="API gagal / timeout\n(log, fallback)", fillcolor="#f7dede"];
+    pilihbest [label="Laravel pilih deteksi\nconfidence tertinggi", fillcolor="#eef4ee"];
+    simpan_db [label="Simpan Detection\nke MySQL", fillcolor="#eef4ee"];
+    hasil [label="Halaman hasil:\nspesies, confidence, peta,\nstatistik konflik, cetak PDF", shape=oval, fillcolor="#dcebdd"];
+    api -> mega -> ada;
+    api -> gagal [label="exception", style=dashed];
+    ada -> kosong [label="tidak"];
+    ada -> klasifikasi [label="ya"];
+    klasifikasi -> ambang;
+    ambang -> unknown [label="tidak"];
+    ambang -> pilihbest [label="ya"];
+    kosong -> pilihbest;
+    unknown -> pilihbest;
+    gagal -> pilihbest;
+    pilihbest -> simpan_db -> hasil;
+  }
+
+  simpan -> api [label="HTTP multipart"];
+}

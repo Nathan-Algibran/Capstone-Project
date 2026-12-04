@@ -23,7 +23,7 @@
 @endphp
 
 <a href="{{ $href }}"
-   class="group block bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-lg
+   class="reveal group block bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-lg
           border border-cream-100 transition-all duration-300 hover:-translate-y-1.5">
 
     {{-- Foto --}}

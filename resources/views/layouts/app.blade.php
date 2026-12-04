@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="@yield('meta_description', 'SIMAKSI — Sistem Deteksi & Analisis Konflik Satwa Liar Sumatra berbasis AI')">
-    <title>@yield('title', 'SIMAKSI') | Sistem Deteksi Satwa Liar Sumatra</title>
+    <meta name="description" content="@yield('meta_description', 'SIMATRA — Sistem Informasi Deteksi dan Klasifikasi Satwa Liar Sumatera berbasis AI')">
+    <title>@yield('title', 'SIMATRA') | Sistem Deteksi dan Klasifikasi Satwa Liar Sumatera</title>
 
     {{-- Google Fonts: Playfair Display (heading) + Inter (body) --}}
     <link rel="preconnect" href="https://fonts.googleapis.com">

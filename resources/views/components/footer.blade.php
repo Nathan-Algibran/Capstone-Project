@@ -6,13 +6,16 @@
             {{-- Kolom 1: Tentang --}}
             <div class="sm:col-span-2 lg:col-span-1">
                 <div class="flex items-center gap-3 mb-4">
-                    <img src="{{ asset('images/logo-simaksi.png') }}"
-                         alt="SIMAKSI Logo"
-                         class="w-10 h-10 rounded-full object-cover">
-                    <span class="text-cream-50 font-heading text-xl font-bold tracking-wide">SIMAKSI</span>
+                    <img src="{{ asset('images/logo-simatra.png') }}"
+                         alt="SIMATRA Logo"
+                         class="w-11 h-11 rounded-full object-cover ring-2 ring-cream-100/20">
+                    <div class="border-l border-cream-100/30 pl-3">
+                        <span class="block text-cream-50 font-heading text-lg font-bold tracking-wide leading-tight">SIMATRA</span>
+                        <span class="block text-cream-100/50 text-[10px] leading-tight mt-0.5">Sistem Informasi Deteksi dan<br>Klasifikasi Satwa Liar Sumatera</span>
+                    </div>
                 </div>
                 <p class="text-sm leading-relaxed">
-                    Sistem Deteksi & Analisis Konflik Satwa Liar Sumatra berbasis AI.
+                    Sistem Informasi Deteksi dan Klasifikasi Satwa Liar Sumatera berbasis AI.
                     Capstone Project untuk konservasi satwa liar melalui teknologi.
                 </p>
             </div>
@@ -76,7 +79,7 @@
                         <svg class="w-4 h-4 mt-0.5 shrink-0 text-canopy-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
                         </svg>
-                        <span>simaksi@university.ac.id</span>
+                        <span>simatra@university.ac.id</span>
                     </li>
                 </ul>
             </div>
@@ -86,7 +89,7 @@
         <div class="mt-10 pt-8 border-t border-forest-700/50">
             <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
                 <p class="text-xs text-cream-100/60">
-                    &copy; {{ date('Y') }} SIMAKSI. Capstone Project.
+                    &copy; {{ date('Y') }} SIMATRA. Capstone Project.
                 </p>
                 <p class="text-xs text-cream-100/60">
                     AI-Based Wildlife Detection & Conflict Analysis

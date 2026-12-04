@@ -1,0 +1,15 @@
+true\pred,argusianus_argus,capricornis_sumatraensis,elephas_maximus,helarctos_malayanus,hystrix_brachyura,macaca_fascicularis,macaca_nemestrina,martes_flavigula,muntiacus_muntjak,paguma_larvata,panthera_tigris,rusa_unicolor,sus_scrofa,tapirus_indicus
+argusianus_argus,332,1,0,1,2,0,2,1,1,0,1,2,8,0
+capricornis_sumatraensis,0,79,0,4,1,0,0,0,1,2,1,1,0,1
+elephas_maximus,0,0,41,0,1,0,0,0,0,0,0,4,1,1
+helarctos_malayanus,0,3,0,64,0,0,1,1,0,4,0,1,1,4
+hystrix_brachyura,1,0,1,0,189,0,0,0,0,2,1,2,0,3
+macaca_fascicularis,0,0,0,1,0,105,2,0,0,0,0,0,2,0
+macaca_nemestrina,9,1,7,7,1,41,422,6,5,0,0,3,42,1
+martes_flavigula,1,2,0,0,0,0,0,36,3,3,0,0,0,0
+muntiacus_muntjak,2,2,0,6,4,1,6,9,441,4,3,13,17,1
+paguma_larvata,0,0,0,0,0,0,0,4,0,30,1,0,0,1
+panthera_tigris,0,1,0,0,1,0,0,0,0,0,42,0,1,0
+rusa_unicolor,0,0,1,0,1,0,1,1,2,1,0,55,0,1
+sus_scrofa,2,0,0,3,0,0,9,0,1,1,0,1,166,0
+tapirus_indicus,0,0,2,1,0,0,0,0,0,0,0,1,0,40

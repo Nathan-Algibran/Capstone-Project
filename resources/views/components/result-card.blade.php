@@ -40,7 +40,7 @@
     $badgeClass = $statusColors[$status] ?? '';
 @endphp
 
-<div class="bg-white rounded-2xl p-6 lg:p-8 shadow-sm border border-cream-100">
+<div class="reveal bg-white rounded-2xl p-6 lg:p-8 shadow-sm border border-cream-100">
 
     {{-- Nama spesies --}}
     <div class="mb-5">
@@ -58,12 +58,12 @@
         <p class="text-xs text-text-500 uppercase tracking-wider font-semibold mb-2">Tingkat Kepercayaan</p>
         <div class="flex items-center gap-4">
             <div class="flex-1">
-                <div class="h-3 bg-cream-100 rounded-full overflow-hidden">
-                    <div class="h-full rounded-full transition-all duration-1000 ease-out {{ $confBg }}"
-                         style="width: 0%; background-color: var(--color-{{ $confidence >= 90 ? 'canopy-500' : ($confidence >= 75 ? 'earth-400' : 'alert-500') }});"
-                         id="confidence-bar" data-width="{{ $confidence }}">
+                    <div class="h-3 bg-cream-100 rounded-full overflow-hidden">
+                        <div class="h-full rounded-full confidence-bar-fill"
+                             style="background-color: var(--color-{{ $confidence >= 90 ? 'canopy-500' : ($confidence >= 75 ? 'earth-400' : 'alert-500') }});"
+                             data-width="{{ $confidence }}%">
+                        </div>
                     </div>
-                </div>
             </div>
             <div class="text-right shrink-0">
                 <span class="text-2xl font-bold font-heading {{ $confColor }}">{{ number_format($confidence, 1) }}%</span>
@@ -84,14 +84,3 @@
         </a>
     @endif
 </div>
-
-<script>
-document.addEventListener('DOMContentLoaded', function () {
-    var bar = document.getElementById('confidence-bar');
-    if (bar) {
-        setTimeout(function () {
-            bar.style.width = bar.getAttribute('data-width') + '%';
-        }, 300);
-    }
-});
-</script>

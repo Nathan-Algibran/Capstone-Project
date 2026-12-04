@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @section('title', 'Satwa Liar Sumatra')
-@section('meta_description', 'Database spesies satwa liar Sumatra yang dapat dideteksi oleh sistem SIMAKSI. Informasi lengkap 14 spesies beserta status konservasinya.')
+@section('meta_description', 'Database spesies satwa liar Sumatra yang dapat dideteksi oleh sistem SIMATRA. Informasi lengkap 14 spesies beserta status konservasinya.')
 
 @section('content')
 
@@ -83,11 +83,11 @@
     </section>
 
     {{-- Species Grid --}}
-    <section class="py-12 lg:py-16 bg-cream-50">
+    <section class="py-12 lg:py-24 bg-cream-50">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
             {{-- Result count --}}
-            <p class="text-sm text-text-500 mb-6">
+            <p class="text-sm text-text-500 mb-6 reveal">
                 Menampilkan <span class="font-semibold text-text-900">{{ $species->count() }}</span> spesies
                 @if (request('search'))
                     untuk pencarian "<span class="font-semibold text-text-900">{{ request('search') }}</span>"
@@ -106,7 +106,7 @@
                     <p class="text-text-500">Coba ubah kata kunci pencarian atau filter Anda.</p>
                 </div>
             @else
-                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 reveal-stagger">
                     @foreach ($species as $sp)
                         <x-species-card
                             :nama="$sp->nama_umum"

@@ -1,0 +1,532 @@
+{
+  "generated_at": "2026-11-21T07:56:56.476365+00:00",
+  "dataset": {
+    "root": "D:\\kuliah\\semester 5\\Capstone\\dataset\\dataset_images",
+    "split": "test",
+    "samples": 2347,
+    "requested_samples": 2347,
+    "class_counts": {
+      "argusianus_argus": 351,
+      "capricornis_sumatraensis": 90,
+      "elephas_maximus": 48,
+      "helarctos_malayanus": 79,
+      "hystrix_brachyura": 199,
+      "macaca_fascicularis": 110,
+      "macaca_nemestrina": 545,
+      "martes_flavigula": 45,
+      "muntiacus_muntjak": 509,
+      "paguma_larvata": 36,
+      "panthera_tigris": 45,
+      "rusa_unicolor": 63,
+      "sus_scrofa": 183,
+      "tapirus_indicus": 44
+    },
+    "load_errors": []
+  },
+  "model": {
+    "checkpoint": "D:\\kuliah\\semester 5\\Capstone\\system\\SIMAKSI\\scripts\\detection_api\\models\\best_model.pth",
+    "checkpoint_sha256": "74c596876a726e8fdbcab17c62f975cef56d4e0947ee20bed549e4a9eb0befdf",
+    "device": "cpu",
+    "torch_version": "2.14.0+cpu",
+    "python_version": "3.14.7",
+    "threshold": 0.5,
+    "checkpoint_metadata": {
+      "val_acc": 0.8581255374032674
+    }
+  },
+  "overall": {
+    "accuracy": 0.870046868342565,
+    "accuracy_wilson_95": [
+      0.8558359113582558,
+      0.8830484098992887
+    ],
+    "macro_precision": 0.7987664825530428,
+    "macro_recall": 0.8777734347499418,
+    "macro_f1": 0.8315704585901684,
+    "macro_f1_bootstrap_95": [
+      0.8093143442381676,
+      0.8505942950929773
+    ],
+    "weighted_precision": 0.887927791845072,
+    "weighted_recall": 0.870046868342565,
+    "weighted_f1": 0.8732611885138502,
+    "top3_accuracy": 0.9633574776310183,
+    "mean_confidence": 0.884863018989563,
+    "median_confidence": 0.9935911893844604,
+    "unknown_rate": 0.09032807839795484,
+    "coverage": 0.9096719216020451,
+    "accuracy_at_threshold": 0.8317000426075841,
+    "selective_accuracy": 0.9142857142857143,
+    "high_confidence_error_count": 51,
+    "expected_calibration_error_10bin": 0.024243255511313525,
+    "brier_multiclass": 0.18771974742412567
+  },
+  "per_class": {
+    "argusianus_argus": {
+      "precision": 0.9567723342939481,
+      "recall": 0.9458689458689459,
+      "f1": 0.9512893982808023,
+      "support": 351,
+      "predicted": 347,
+      "true_positive": 332,
+      "precision_ci95": [
+        0.9299102951618408,
+        0.9736313601036695
+      ],
+      "recall_ci95": [
+        0.9170082659865336,
+        0.9650754581314954
+      ]
+    },
+    "capricornis_sumatraensis": {
+      "precision": 0.8876404494382022,
+      "recall": 0.8777777777777778,
+      "f1": 0.88268156424581,
+      "support": 90,
+      "predicted": 89,
+      "true_positive": 79,
+      "precision_ci95": [
+        0.8053880872134394,
+        0.9378132363311784
+      ],
+      "recall_ci95": [
+        0.7942607696004786,
+        0.930364556480918
+      ]
+    },
+    "elephas_maximus": {
+      "precision": 0.7884615384615384,
+      "recall": 0.8541666666666666,
+      "f1": 0.82,
+      "support": 48,
+      "predicted": 52,
+      "true_positive": 41,
+      "precision_ci95": [
+        0.659676348640899,
+        0.877557541505515
+      ],
+      "recall_ci95": [
+        0.7283255295714138,
+        0.9275184258620602
+      ]
+    },
+    "helarctos_malayanus": {
+      "precision": 0.735632183908046,
+      "recall": 0.810126582278481,
+      "f1": 0.7710843373493976,
+      "support": 79,
+      "predicted": 87,
+      "true_positive": 64,
+      "precision_ci95": [
+        0.6344340373111473,
+        0.8169010338456796
+      ],
+      "recall_ci95": [
+        0.7100715339970886,
+        0.8814187317631091
+      ]
+    },
+    "hystrix_brachyura": {
+      "precision": 0.945,
+      "recall": 0.949748743718593,
+      "f1": 0.9473684210526315,
+      "support": 199,
+      "predicted": 200,
+      "true_positive": 189,
+      "precision_ci95": [
+        0.9042120755340645,
+        0.9690149791986299
+      ],
+      "recall_ci95": [
+        0.909983076480946,
+        0.9724789037045782
+      ]
+    },
+    "macaca_fascicularis": {
+      "precision": 0.7142857142857143,
+      "recall": 0.9545454545454546,
+      "f1": 0.8171206225680934,
+      "support": 110,
+      "predicted": 147,
+      "true_positive": 105,
+      "precision_ci95": [
+        0.6365283462836475,
+        0.7811283213730202
+      ],
+      "recall_ci95": [
+        0.8979826869848124,
+        0.9804308279341629
+      ]
+    },
+    "macaca_nemestrina": {
+      "precision": 0.9525959367945824,
+      "recall": 0.7743119266055046,
+      "f1": 0.854251012145749,
+      "support": 545,
+      "predicted": 443,
+      "true_positive": 422,
+      "precision_ci95": [
+        0.9286209204684882,
+        0.9687888104070616
+      ],
+      "recall_ci95": [
+        0.7373652617167832,
+        0.8074185156062188
+      ]
+    },
+    "martes_flavigula": {
+      "precision": 0.6206896551724138,
+      "recall": 0.8,
+      "f1": 0.6990291262135923,
+      "support": 45,
+      "predicted": 58,
+      "true_positive": 36,
+      "precision_ci95": [
+        0.4920257173616557,
+        0.734359110973963
+      ],
+      "recall_ci95": [
+        0.6617674868607056,
+        0.8910399559749099
+      ]
+    },
+    "muntiacus_muntjak": {
+      "precision": 0.9713656387665198,
+      "recall": 0.8664047151277013,
+      "f1": 0.9158878504672897,
+      "support": 509,
+      "predicted": 454,
+      "true_positive": 441,
+      "precision_ci95": [
+        0.9516300527739618,
+        0.9831910731350861
+      ],
+      "recall_ci95": [
+        0.834086804997097,
+        0.8932332876006953
+      ]
+    },
+    "paguma_larvata": {
+      "precision": 0.6382978723404256,
+      "recall": 0.8333333333333334,
+      "f1": 0.7228915662650602,
+      "support": 36,
+      "predicted": 47,
+      "true_positive": 30,
+      "precision_ci95": [
+        0.4953563457177046,
+        0.7603397771423157
+      ],
+      "recall_ci95": [
+        0.6810888526532568,
+        0.9212965937143589
+      ]
+    },
+    "panthera_tigris": {
+      "precision": 0.8571428571428571,
+      "recall": 0.9333333333333333,
+      "f1": 0.8936170212765957,
+      "support": 45,
+      "predicted": 49,
+      "true_positive": 42,
+      "precision_ci95": [
+        0.7333202681083708,
+        0.9290366627945541
+      ],
+      "recall_ci95": [
+        0.8214312561135918,
+        0.977068383537853
+      ]
+    },
+    "rusa_unicolor": {
+      "precision": 0.6626506024096386,
+      "recall": 0.873015873015873,
+      "f1": 0.7534246575342466,
+      "support": 63,
+      "predicted": 83,
+      "true_positive": 55,
+      "precision_ci95": [
+        0.5557524399753323,
+        0.7551584598699032
+      ],
+      "recall_ci95": [
+        0.7689273848938224,
+        0.9342275365921983
+      ]
+    },
+    "sus_scrofa": {
+      "precision": 0.6974789915966386,
+      "recall": 0.907103825136612,
+      "f1": 0.7885985748218527,
+      "support": 183,
+      "predicted": 238,
+      "true_positive": 166,
+      "precision_ci95": [
+        0.6363631133270679,
+        0.7523210501915326
+      ],
+      "recall_ci95": [
+        0.8562759268623155,
+        0.9411910184004098
+      ]
+    },
+    "tapirus_indicus": {
+      "precision": 0.7547169811320755,
+      "recall": 0.9090909090909091,
+      "f1": 0.8247422680412371,
+      "support": 44,
+      "predicted": 53,
+      "true_positive": 40,
+      "precision_ci95": [
+        0.6243318493782992,
+        0.8506723728814543
+      ],
+      "recall_ci95": [
+        0.7884048060208251,
+        0.9640783885211635
+      ]
+    }
+  },
+  "confusion_matrix": [
+    [
+      332,
+      1,
+      0,
+      1,
+      2,
+      0,
+      2,
+      1,
+      1,
+      0,
+      1,
+      2,
+      8,
+      0
+    ],
+    [
+      0,
+      79,
+      0,
+      4,
+      1,
+      0,
+      0,
+      0,
+      1,
+      2,
+      1,
+      1,
+      0,
+      1
+    ],
+    [
+      0,
+      0,
+      41,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      4,
+      1,
+      1
+    ],
+    [
+      0,
+      3,
+      0,
+      64,
+      0,
+      0,
+      1,
+      1,
+      0,
+      4,
+      0,
+      1,
+      1,
+      4
+    ],
+    [
+      1,
+      0,
+      1,
+      0,
+      189,
+      0,
+      0,
+      0,
+      0,
+      2,
+      1,
+      2,
+      0,
+      3
+    ],
+    [
+      0,
+      0,
+      0,
+      1,
+      0,
+      105,
+      2,
+      0,
+      0,
+      0,
+      0,
+      0,
+      2,
+      0
+    ],
+    [
+      9,
+      1,
+      7,
+      7,
+      1,
+      41,
+      422,
+      6,
+      5,
+      0,
+      0,
+      3,
+      42,
+      1
+    ],
+    [
+      1,
+      2,
+      0,
+      0,
+      0,
+      0,
+      0,
+      36,
+      3,
+      3,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      2,
+      2,
+      0,
+      6,
+      4,
+      1,
+      6,
+      9,
+      441,
+      4,
+      3,
+      13,
+      17,
+      1
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      4,
+      0,
+      30,
+      1,
+      0,
+      0,
+      1
+    ],
+    [
+      0,
+      1,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      42,
+      0,
+      1,
+      0
+    ],
+    [
+      0,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      1,
+      2,
+      1,
+      0,
+      55,
+      0,
+      1
+    ],
+    [
+      2,
+      0,
+      0,
+      3,
+      0,
+      0,
+      9,
+      0,
+      1,
+      1,
+      0,
+      1,
+      166,
+      0
+    ],
+    [
+      0,
+      0,
+      2,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      40
+    ]
+  ],
+  "class_names": [
+    "argusianus_argus",
+    "capricornis_sumatraensis",
+    "elephas_maximus",
+    "helarctos_malayanus",
+    "hystrix_brachyura",
+    "macaca_fascicularis",
+    "macaca_nemestrina",
+    "martes_flavigula",
+    "muntiacus_muntjak",
+    "paguma_larvata",
+    "panthera_tigris",
+    "rusa_unicolor",
+    "sus_scrofa",
+    "tapirus_indicus"
+  ]
+}

@@ -7,7 +7,7 @@
     'suffix' => '',
 ])
 
-<div class="group relative bg-white rounded-2xl p-6 lg:p-8 shadow-sm hover:shadow-md
+<div class="reveal group relative bg-white rounded-2xl p-6 lg:p-8 shadow-sm hover:shadow-md
             border border-cream-100 transition-all duration-300 hover:-translate-y-1">
 
     {{-- Aksen garis atas --}}

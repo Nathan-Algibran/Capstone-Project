@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Lampiran Dokumentasi Pengujian SIMAKSI</title>
+<style>
+@page {
+  size: A4;
+  margin: 2.1cm 2.2cm 2.2cm 2.2cm;
+}
+* { box-sizing: border-box; }
+body {
+  font-family: "Times New Roman", Georgia, serif;
+  font-size: 11.5pt;
+  line-height: 1.55;
+  color: #1b1b1b;
+  margin: 0;
+}
+h1 {
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-size: 20pt;
+  line-height: 1.2;
+  color: #173f35;
+  margin: 0 0 8pt 0;
+  padding-bottom: 8pt;
+  border-bottom: 2.5pt solid #b7791f;
+}
+h2 {
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-size: 14pt;
+  color: #173f35;
+  margin: 18pt 0 7pt 0;
+  page-break-after: avoid;
+}
+h3 {
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-size: 12pt;
+  color: #2d4f45;
+  margin: 14pt 0 6pt 0;
+  page-break-after: avoid;
+}
+p { margin: 0 0 7pt 0; text-align: justify; }
+p.keep-next { page-break-after: avoid; break-after: avoid; }
+ul, ol { margin: 0 0 8pt 0; padding-left: 18pt; }
+li { margin-bottom: 3pt; }
+strong { color: #111; }
+a { color: #1f5f8b; text-decoration: none; }
+code {
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 9.5pt;
+  background: #f2f2f2;
+  padding: 1pt 3pt;
+  border-radius: 2pt;
+}
+pre {
+  background: #111;
+  color: #e8e8e8;
+  padding: 9pt 11pt;
+  border-radius: 4pt;
+  overflow-x: auto;
+  page-break-inside: avoid;
+}
+pre code {
+  background: transparent;
+  color: inherit;
+  padding: 0;
+  font-size: 9pt;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 8pt 0 12pt 0;
+  font-size: 9.6pt;
+  page-break-inside: avoid;
+}
+th, td {
+  border: 0.6pt solid #bfc7c3;
+  padding: 4pt 5pt;
+  vertical-align: top;
+}
+th {
+  background: #e8f0ec;
+  color: #173f35;
+  text-align: left;
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-size: 9.2pt;
+}
+td { text-align: left; }
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 8pt auto 10pt auto;
+  border: 0.6pt solid #d0d0d0;
+}
+hr {
+  border: 0;
+  border-top: 0.8pt solid #d6d6d6;
+  margin: 14pt 0;
+}
+blockquote {
+  margin: 0 0 8pt 0;
+  padding: 7pt 10pt;
+  background: #f6f3ea;
+  border-left: 3pt solid #b7791f;
+}
+</style>
+</head>
+<body>
+<h1>LAMPIRAN C — DOKUMENTASI PENGUJIAN</h1>
+<p><strong>SIMAKSI — Sistem Monitoring dan Analisis Konflik Satwa Indonesia</strong></p>
+<p>Dokumen ini mencatat eksekusi pengujian yang benar-benar dijalankan di lingkungan pengembangan. Isinya bukan transkrip percakapan dan bukan tangkapan layar chat. Bukti yang dilampirkan adalah perintah, log terminal, ringkasan hasil, dan artefak yang tersimpan di repositori, sehingga hasilnya dapat diperiksa dan dijalankan ulang.</p>
+<hr>
+<h2>C.1 Ruang lingkup</h2>
+<p>Pengujian dibagi menjadi tiga bagian:</p>
+<ol>
+<li><strong>White-box terbatas</strong> pada <code>scripts/detection_api/api.py</code> dan checkpoint <code>models/best_model.pth</code>.</li>
+<li><strong>Black-box model</strong> pada kontrak API, perilaku classifier, pipeline end-to-end, dan artefak evaluasi dataset test WCS.</li>
+<li><strong>Regression suite</strong> untuk layanan GEE, clustering DBSCAN, klasifikasi habitat, dan utilitas pendukung. Test ini menjaga agar perubahan kode tidak merusak komponen lain, tetapi tidak dipakai untuk mengklaim akurasi model.</li>
+</ol>
+<p>Laravel controller, GEE, dan DBSCAN bukan subjek utama klaim performa model. Keterlibatannya di suite ini adalah sebagai regression test, bukan sebagai sumber angka akurasi.</p>
+<h3>Bukti yang disertakan</h3>
+<table>
+<thead>
+<tr>
+<th>Jenis bukti</th>
+<th>Berkas</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Log eksekusi</td>
+<td><code>docs/assets/testing/pytest-*.log</code></td>
+</tr>
+<tr>
+<td>Render output terminal</td>
+<td><code>docs/assets/testing/pytest-*.png</code></td>
+</tr>
+<tr>
+<td>Ringkasan hasil</td>
+<td><code>docs/assets/testing/pytest-summary.json</code> dan <code>.csv</code></td>
+</tr>
+<tr>
+<td>Metrik dataset</td>
+<td><code>docs/assets/dataset-eval/metrics.json</code></td>
+</tr>
+<tr>
+<td>Laporan naratif</td>
+<td><code>docs/black-box-testing-model.md</code>, <code>docs/white-box-testing-ml.md</code></td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2>C.2 Lingkungan pengujian</h2>
+<table>
+<thead>
+<tr>
+<th>Komponen</th>
+<th>Nilai</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sistem operasi</td>
+<td>Windows</td>
+</tr>
+<tr>
+<td>CPU</td>
+<td>AMD Ryzen 7 7435HS</td>
+</tr>
+<tr>
+<td>Python</td>
+<td>3.14.7</td>
+</tr>
+<tr>
+<td>pytest</td>
+<td>9.2.0</td>
+</tr>
+<tr>
+<td>PyTorch</td>
+<td>2.14.0+cpu</td>
+</tr>
+<tr>
+<td>Ultralytics</td>
+<td>8.4.152</td>
+</tr>
+<tr>
+<td>Device</td>
+<td>CPU</td>
+</tr>
+<tr>
+<td>Working directory</td>
+<td><code>D:\kuliah\semester 5\Capstone\system\SIMAKSI</code></td>
+</tr>
+<tr>
+<td>Checkpoint</td>
+<td><code>scripts/detection_api/models/best_model.pth</code></td>
+</tr>
+<tr>
+<td>SHA-256 checkpoint</td>
+<td><code>74c596876a726e8fdbcab17c62f975cef56d4e0947ee20bed549e4a9eb0befdf</code></td>
+</tr>
+</tbody>
+</table>
+<p>Catatan teknis: pada satu eksekusi awal, subprocess e2e mengalami <code>Windows fatal exception: access violation</code> di dalam Ultralytics ketika YOLO berjalan dengan banyak thread CPU. Helper pengujian kemudian membatasi <code>torch.set_num_threads(1)</code>. Pengaturan ini hanya berada di <code>tests/python/helpers/e2e_inference.py</code>, bukan di kode produksi. Setelah pembatasan tersebut, suite penuh dan e2e lulus.</p>
+<hr>
+<h2>C.3 Ringkasan hasil</h2>
+<table>
+<thead>
+<tr>
+<th>Suite</th>
+<th>Perintah</th>
+<th style="text-align: right;">Hasil</th>
+<th>Log</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Full suite</td>
+<td><code>py -3.14 -m pytest -q</code></td>
+<td style="text-align: right;"><strong>130 passed</strong></td>
+<td><code>pytest-full.log</code></td>
+</tr>
+<tr>
+<td>Black-box</td>
+<td><code>py -3.14 -m pytest -q -m blackbox</code></td>
+<td style="text-align: right;"><strong>53 passed</strong></td>
+<td><code>pytest-blackbox.log</code></td>
+</tr>
+<tr>
+<td>Dataset</td>
+<td><code>py -3.14 -m pytest -q -m dataset</code></td>
+<td style="text-align: right;"><strong>14 passed</strong></td>
+<td><code>pytest-dataset.log</code></td>
+</tr>
+<tr>
+<td>End-to-end</td>
+<td><code>py -3.14 -m pytest -q -m e2e</code></td>
+<td style="text-align: right;"><strong>4 passed</strong></td>
+<td><code>pytest-e2e.log</code></td>
+</tr>
+</tbody>
+</table>
+<p>Seluruh suite berjalan tanpa kegagalan. Durasi eksekusi: full suite 54,47 detik; black-box 17,32 detik; dataset 6,74 detik; e2e 46,72 detik. Satu warning berasal dari <code>starlette.testclient</code> dan tidak menggagalkan test.</p>
+<p>Angka black-box 53 terdiri dari 17 test kontrak API, 22 test perilaku classifier, dan 14 test artefak dataset. Empat test e2e dijalankan terpisah karena memuat MegaDetector dan ResNet-50 asli di subprocess.</p>
+<h3>Sebaran test per file</h3>
+<table>
+<thead>
+<tr>
+<th>File test</th>
+<th>Fokus</th>
+<th style="text-align: right;">Jumlah</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>test_detection_api.py</code></td>
+<td>Unit dan white-box <code>api.py</code></td>
+<td style="text-align: right;">15</td>
+</tr>
+<tr>
+<td><code>test_model_artifact.py</code></td>
+<td>Integritas checkpoint dan arsitektur</td>
+<td style="text-align: right;">9</td>
+</tr>
+<tr>
+<td><code>test_blackbox_api_contract.py</code></td>
+<td>Kontrak HTTP <code>/predict</code></td>
+<td style="text-align: right;">17</td>
+</tr>
+<tr>
+<td><code>test_blackbox_model.py</code></td>
+<td>Perilaku classifier pada citra nyata</td>
+<td style="text-align: right;">22</td>
+</tr>
+<tr>
+<td><code>test_blackbox_e2e.py</code></td>
+<td>Pipeline end-to-end</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr>
+<td><code>test_blackbox_dataset.py</code></td>
+<td>Artefak evaluasi dataset</td>
+<td style="text-align: right;">14</td>
+</tr>
+<tr>
+<td><code>test_gee_service.py</code></td>
+<td>Regression layanan GEE</td>
+<td style="text-align: right;">32</td>
+</tr>
+<tr>
+<td><code>test_cluster_conflicts.py</code></td>
+<td>Regression DBSCAN</td>
+<td style="text-align: right;">6</td>
+</tr>
+<tr>
+<td><code>test_classify_habitat.py</code></td>
+<td>Regression klasifikasi habitat</td>
+<td style="text-align: right;">11</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td></td>
+<td style="text-align: right;"><strong>130</strong></td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2>C.4 Log eksekusi</h2>
+<h3>C.4.1 Full suite</h3>
+<p><img alt="Output full suite" src="assets/testing/pytest-full.png"></p>
+<p>Log lengkap: <a href="assets/testing/pytest-full.log"><code>assets/testing/pytest-full.log</code></a></p>
+<h3>C.4.2 Black-box</h3>
+<p><img alt="Output black-box" src="assets/testing/pytest-blackbox.png"></p>
+<p>Log lengkap: <a href="assets/testing/pytest-blackbox.log"><code>assets/testing/pytest-blackbox.log</code></a></p>
+<h3>C.4.3 Dataset</h3>
+<p><img alt="Output dataset" src="assets/testing/pytest-dataset.png"></p>
+<p>Log lengkap: <a href="assets/testing/pytest-dataset.log"><code>assets/testing/pytest-dataset.log</code></a></p>
+<h3>C.4.4 End-to-end</h3>
+<p><img alt="Output e2e" src="assets/testing/pytest-e2e.png"></p>
+<p>Log lengkap: <a href="assets/testing/pytest-e2e.log"><code>assets/testing/pytest-e2e.log</code></a></p>
+<div style="page-break-before: always;"></div>
+
+<h2>C.5 Hasil smoke test end-to-end</h2>
+<p>Empat test e2e mengirim tiga foto nyata ke pipeline. Hasil yang terlihat dari luar:</p>
+<table>
+<thead>
+<tr>
+<th>Foto</th>
+<th style="text-align: right;">Jumlah deteksi</th>
+<th>Label</th>
+<th style="text-align: right;">Confidence</th>
+<th>Catatan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>harimau-sumatra.png</code></td>
+<td style="text-align: right;">1</td>
+<td><code>panthera_tigris</code></td>
+<td style="text-align: right;">0,9997</td>
+<td>Benar</td>
+</tr>
+<tr>
+<td><code>gajah-sumatra.png</code></td>
+<td style="text-align: right;">1</td>
+<td><code>capricornis_sumatraensis</code></td>
+<td style="text-align: right;">0,9644</td>
+<td>Salah, confidence tinggi</td>
+</tr>
+<tr>
+<td><code>beruk.jpg</code></td>
+<td style="text-align: right;">3</td>
+<td><code>macaca_nemestrina</code></td>
+<td style="text-align: right;">0,9996</td>
+<td>Ketiga deteksi memakai label yang sama</td>
+</tr>
+</tbody>
+</table>
+<p>Smoke test ini membuktikan pipeline berjalan dari input gambar sampai respons JSON. Ia tidak membuktikan akurasi lapangan. Kesalahan gajah dengan confidence 0,9644 justru menunjukkan bahwa confidence tinggi tidak sama dengan kepastian benar.</p>
+<hr>
+<h2>C.6 Artefak evaluasi dataset</h2>
+<table>
+<thead>
+<tr>
+<th>Artefak</th>
+<th>Isi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>docs/assets/dataset-eval/metrics.json</code></td>
+<td>Metrik agregat, interval kepercayaan, calibration, dan metadata checkpoint</td>
+</tr>
+<tr>
+<td><code>docs/assets/dataset-eval/predictions.csv</code></td>
+<td>Prediksi per gambar pada split test</td>
+</tr>
+<tr>
+<td><code>docs/assets/dataset-eval/confusion_matrix.csv</code></td>
+<td>Matriks kebingungan 14 kelas</td>
+</tr>
+<tr>
+<td><code>docs/assets/dataset-eval/classification_report.csv</code></td>
+<td>Precision, recall, dan F1 per kelas</td>
+</tr>
+<tr>
+<td><code>docs/assets/dataset-eval/split_audit.json</code></td>
+<td>Audit tumpang tindih situs, lokasi, tanggal, dan duplikat</td>
+</tr>
+<tr>
+<td><code>docs/assets/dataset-eval/confusion_matrix.png</code></td>
+<td>Visualisasi confusion matrix</td>
+</tr>
+<tr>
+<td><code>docs/assets/modul/per-kelas-f1.png</code></td>
+<td>F1 per kelas</td>
+</tr>
+<tr>
+<td><code>docs/assets/dataset-eval/confidence_histogram.png</code></td>
+<td>Distribusi confidence</td>
+</tr>
+</tbody>
+</table>
+<p class="keep-next">Metrik utama pada split test 2.347 gambar:</p>
+
+<table>
+<thead>
+<tr>
+<th>Metrik</th>
+<th style="text-align: right;">Nilai</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Accuracy</td>
+<td style="text-align: right;">0,8700</td>
+</tr>
+<tr>
+<td>95% CI accuracy</td>
+<td style="text-align: right;">0,8558–0,8830</td>
+</tr>
+<tr>
+<td>Macro F1</td>
+<td style="text-align: right;">0,8316</td>
+</tr>
+<tr>
+<td>Weighted F1</td>
+<td style="text-align: right;">0,8733</td>
+</tr>
+<tr>
+<td>Top-3 accuracy</td>
+<td style="text-align: right;">0,9634</td>
+</tr>
+<tr>
+<td>Unknown rate</td>
+<td style="text-align: right;">9,03%</td>
+</tr>
+<tr>
+<td>Selective accuracy</td>
+<td style="text-align: right;">0,9143</td>
+</tr>
+<tr>
+<td>ECE 10-bin</td>
+<td style="text-align: right;">0,0242</td>
+</tr>
+</tbody>
+</table>
+<p>Angka ini adalah akurasi split test internal, bukan generalisasi ke lokasi baru. Audit split menunjukkan 5 dari 5 kode situs muncul di train dan test, 534 dari 554 lokasi test juga muncul di train, dan hanya 22 gambar test berasal dari lokasi yang tidak muncul di train.</p>
+<hr>
+<h2>C.7 Cara mereproduksi</h2>
+<p>Dari root repositori:</p>
+<pre><code class="language-powershell">py -3.14 -m pytest -q
+py -3.14 -m pytest -q -m blackbox
+py -3.14 -m pytest -q -m dataset
+py -3.14 -m pytest -q -m e2e
+</code></pre>
+<p>Untuk e2e, helper sudah membatasi thread CPU. Jika lingkungan lain mengalami crash serupa, jalankan juga:</p>
+<pre><code class="language-powershell">$env:OMP_NUM_THREADS = &quot;1&quot;
+$env:MKL_NUM_THREADS = &quot;1&quot;
+</code></pre>
+<p>Jangan mengubah kode produksi untuk membuat test lulus. Perbaikan lingkungan atau helper test harus dicatat terpisah, seperti pada C.2.</p>
+<hr>
+<h2>C.8 Batas tafsir</h2>
+<ol>
+<li><strong>Lulus test bukan bukti akurasi.</strong> Test kontrak memeriksa bentuk input/output, bukan kebenaran spesies.</li>
+<li><strong>E2E hanya tiga foto.</strong> Hasilnya smoke test, bukan evaluasi statistik.</li>
+<li><strong>Detektor belum diukur dengan ground truth bounding box.</strong> Precision, recall, dan false positive rate MegaDetector belum dapat dihitung.</li>
+<li><strong>Tidak ada evaluasi penuh 2.347 gambar melalui MegaDetector.</strong> Evaluasi dataset memakai classifier pada gambar test; biaya CPU untuk pipeline penuh sekitar 2,3 jam.</li>
+<li><strong>Split tidak bersih secara spasial.</strong> Hanya 22 gambar test yang berasal dari lokasi tak terlihat, sehingga klaim generalisasi harus hati-hati.</li>
+<li><strong>Foto stok bukan data lapangan.</strong> Empat belas foto stok hanya uji asap di luar domain; 5 benar (35,71%) dan tidak boleh disebut akurasi lapangan.</li>
+</ol>
+<hr>
+<h2>C.9 Pernyataan</h2>
+<p>Dokumentasi ini disusun dari eksekusi nyata pada 3 Desember 2026. Log, gambar output, dan artefak metrik disertakan agar pembaca dapat memeriksa ulang. Tidak ada tangkapan layar percakapan di dalam lampiran ini. Jika kode, checkpoint, atau dataset berubah, hasil dan klaim pada dokumen ini harus diperbarui bersama.</p>
+<p><strong>Tim Capstone Project SIMAKSI</strong><br>
+3 Desember 2026</p>
+</body>
+</html>

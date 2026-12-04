@@ -1,0 +1,67 @@
+{
+  "generated_at": "2026-12-03T21:52:13+07:00",
+  "project_root": "D:\\kuliah\\semester 5\\Capstone\\system\\SIMAKSI",
+  "environment": {
+    "os": "Windows",
+    "cpu": "AMD Ryzen 7 7435HS",
+    "python": "3.14.7",
+    "pytest": "9.2.0",
+    "torch": "2.14.0+cpu",
+    "ultralytics": "8.4.152",
+    "device": "cpu",
+    "thread_workaround": "torch.set_num_threads(1) pada helper e2e"
+  },
+  "runs": [
+    {
+      "suite": "full",
+      "command": "py -3.14 -m pytest -q",
+      "passed": 130,
+      "failed": 0,
+      "errors": 0,
+      "warnings": 1,
+      "duration_s": 54.47,
+      "log": "pytest-full.log"
+    },
+    {
+      "suite": "blackbox",
+      "command": "py -3.14 -m pytest -q -m blackbox",
+      "passed": 53,
+      "failed": 0,
+      "errors": 0,
+      "warnings": 1,
+      "duration_s": 17.32,
+      "log": "pytest-blackbox.log"
+    },
+    {
+      "suite": "dataset",
+      "command": "py -3.14 -m pytest -q -m dataset",
+      "passed": 14,
+      "failed": 0,
+      "errors": 0,
+      "warnings": 1,
+      "duration_s": 6.74,
+      "log": "pytest-dataset.log"
+    },
+    {
+      "suite": "e2e",
+      "command": "py -3.14 -m pytest -q -m e2e",
+      "passed": 4,
+      "failed": 0,
+      "errors": 0,
+      "warnings": 1,
+      "duration_s": 46.72,
+      "log": "pytest-e2e.log"
+    }
+  ],
+  "collected_by_file": {
+    "test_blackbox_api_contract.py": 17,
+    "test_blackbox_dataset.py": 14,
+    "test_blackbox_e2e.py": 4,
+    "test_blackbox_model.py": 22,
+    "test_classify_habitat.py": 11,
+    "test_cluster_conflicts.py": 6,
+    "test_detection_api.py": 15,
+    "test_gee_service.py": 32,
+    "test_model_artifact.py": 9
+  }
+}

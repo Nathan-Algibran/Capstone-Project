@@ -19,21 +19,23 @@
     </section>
 
     {{-- Upload Section --}}
-    <section class="py-12 lg:py-16 bg-cream-50">
-        <div class="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section class="py-12 lg:py-24 bg-cream-50">
+        <div class="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
             <x-upload-dropzone />
         </div>
     </section>
 
     {{-- Bagaimana Cara Kerjanya --}}
-    <section class="py-12 lg:py-16 bg-white">
+    <section class="py-12 lg:py-24 bg-white">
         <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-            <x-section-heading
-                title="Bagaimana Cara Kerjanya?"
-                subtitle="Tiga langkah sederhana untuk menganalisis foto camera trap Anda."
-            />
+            <div class="reveal">
+                <x-section-heading
+                    title="Bagaimana Cara Kerjanya?"
+                    subtitle="Tiga langkah sederhana untuk menganalisis foto camera trap Anda."
+                />
+            </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 reveal-stagger">
                 @php
                     $steps = [
                         [
@@ -58,8 +60,8 @@
                 @endphp
 
                 @foreach ($steps as $step)
-                    <div class="group relative bg-cream-50 rounded-2xl p-6 lg:p-8 border border-cream-100
-                                hover:border-canopy-500/30 hover:shadow-md transition-all duration-300">
+                    <div class="reveal group relative bg-cream-50 rounded-2xl p-6 lg:p-8 border border-cream-100
+                                hover:border-canopy-500/30 hover:shadow-md hover:-translate-y-1 transition-all duration-300">
                         {{-- Step number --}}
                         <span class="text-5xl font-bold font-heading text-canopy-500/15 absolute top-4 right-5">
                             {{ $step['step'] }}

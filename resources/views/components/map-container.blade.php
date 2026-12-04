@@ -19,6 +19,7 @@
     'zoom' => 7,
     'height' => '500px',
     'markers' => [],
+    'habitatMarkers' => [],
     'habitatLabel' => null,
     'geeData' => ['available' => false],
     'geeLegend' => [],
@@ -225,6 +226,31 @@ document.addEventListener('DOMContentLoaded', function () {
             .addTo(map);
 
         markerGroup.push(marker);
+    });
+
+    // Habitat occurrence markers (GBIF data)
+    var habitatData = @json($habitatMarkers);
+    var habitatGroup = [];
+
+    habitatData.forEach(function (h) {
+        var popupContent = '<div style="font-family:Inter,sans-serif;min-width:180px;">' +
+            '<p style="font-weight:600;font-size:13px;margin:0 0 4px;color:#4C8C5C;">' + h.spesies + '</p>' +
+            '<p style="font-size:11px;color:#5C6660;margin:0 0 3px;">Sumber: ' + (h.basis === 'HUMAN_OBSERVATION' ? 'Observasi Lapangan' : h.basis === 'MACHINE_OBSERVATION' ? 'Camera Trap' : h.basis === 'PRESERVED_SPECIMEN' ? 'Spesimen Museum' : (h.basis || 'GBIF')) + '</p>';
+
+        if (h.locality) {
+            popupContent += '<p style="font-size:11px;color:#5C6660;margin:0 0 3px;">' + h.locality + '</p>';
+        }
+        if (h.year) {
+            popupContent += '<p style="font-size:11px;color:#B08B5A;margin:0;">Tahun: ' + h.year + '</p>';
+        }
+
+        popupContent += '</div>';
+
+        var hMarker = L.marker([h.lat, h.lng], { icon: habitatIcon })
+            .bindPopup(popupContent)
+            .addTo(map);
+
+        habitatGroup.push(hMarker);
     });
 
     // Cluster circles (DBSCAN)

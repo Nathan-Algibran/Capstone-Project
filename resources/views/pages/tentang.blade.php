@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @section('title', 'Tentang Project')
-@section('meta_description', 'Tentang SIMAKSI — latar belakang, metodologi, dan sumber data sistem deteksi satwa liar Sumatra berbasis AI.')
+@section('meta_description', 'Tentang SIMATRA — latar belakang, metodologi, dan sumber data sistem deteksi satwa liar Sumatera berbasis AI.')
 
 @section('content')
 
@@ -9,23 +9,25 @@
     <section class="bg-forest-900 pt-24 pb-16 lg:pt-32 lg:pb-20">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
             <h1 class="text-3xl lg:text-5xl font-bold font-heading text-cream-50 mb-4">
-                Tentang SIMAKSI
+                Tentang SIMATRA
             </h1>
             <p class="text-cream-100/70 text-lg max-w-2xl mx-auto">
                 Memahami latar belakang, metodologi, dan tujuan di balik sistem
-                deteksi dan analisis konflik satwa liar Sumatra.
+                deteksi dan analisis satwa liar Sumatera.
             </p>
         </div>
     </section>
 
     {{-- Latar Belakang --}}
-    <section class="py-12 lg:py-16 bg-cream-50">
+    <section class="py-12 lg:py-24 bg-cream-50">
         <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-            <x-section-heading
-                title="Latar Belakang Masalah"
-                align="left"
-            />
-            <div class="space-y-4 text-text-500 leading-relaxed">
+            <div class="reveal">
+                <x-section-heading
+                    title="Latar Belakang Masalah"
+                    align="left"
+                />
+            </div>
+            <div class="reveal space-y-4 text-text-500 leading-relaxed">
                 <p>
                     Sumatra merupakan salah satu pulau dengan keanekaragaman hayati tertinggi di dunia,
                     namun juga menghadapi tekanan ekologis yang sangat besar. Laju deforestasi yang tinggi,
@@ -39,7 +41,7 @@
                     seiring menyempitnya habitat alami.
                 </p>
                 <p>
-                    SIMAKSI hadir sebagai solusi berbasis teknologi untuk membantu memahami dan
+                    SIMATRA hadir sebagai solusi berbasis teknologi untuk membantu memahami dan
                     menganalisis pola konflik ini. Dengan memanfaatkan kecerdasan buatan dan data
                     spasial, sistem ini bertujuan memberikan wawasan yang dapat ditindaklanjuti oleh
                     para pemangku kepentingan konservasi.
@@ -49,13 +51,15 @@
     </section>
 
     {{-- Metodologi --}}
-    <section class="py-12 lg:py-16 bg-white">
+    <section class="py-12 lg:py-24 bg-white">
         <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-            <x-section-heading
-                title="Metodologi"
-                subtitle="Pendekatan teknis yang digunakan dalam sistem ini, dijelaskan dalam bahasa sederhana."
-                align="left"
-            />
+            <div class="reveal">
+                <x-section-heading
+                    title="Metodologi"
+                    subtitle="Pendekatan teknis yang digunakan dalam sistem ini, dijelaskan dalam bahasa sederhana."
+                    align="left"
+                />
+            </div>
 
             <div class="space-y-6">
                 @php
@@ -79,7 +83,7 @@
                 @endphp
 
                 @foreach ($methods as $method)
-                    <div class="flex gap-5 bg-cream-50 rounded-2xl p-6 border border-cream-100">
+                    <div class="reveal flex gap-5 bg-cream-50 rounded-2xl p-6 border border-cream-100">
                         <div class="w-12 h-12 shrink-0 bg-canopy-500/10 rounded-xl flex items-center justify-center">
                             <svg class="w-6 h-6 text-canopy-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="{{ $method['icon'] }}"/>
@@ -96,14 +100,16 @@
     </section>
 
     {{-- Sumber Data --}}
-    <section class="py-12 lg:py-16 bg-cream-50">
+    <section class="py-12 lg:py-24 bg-cream-50">
         <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-            <x-section-heading
-                title="Sumber Data"
-                align="left"
-            />
+            <div class="reveal">
+                <x-section-heading
+                    title="Sumber Data"
+                    align="left"
+                />
+            </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 reveal-stagger">
                 @php
                     $sources = [
                         ['name' => 'WCS Camera Traps', 'desc' => 'Dataset foto camera trap satwa liar Sumatra dari Wildlife Conservation Society.'],
@@ -114,7 +120,8 @@
                 @endphp
 
                 @foreach ($sources as $source)
-                    <div class="bg-white rounded-xl p-5 border border-cream-100 shadow-sm">
+                    <div class="reveal bg-white rounded-xl p-5 border border-cream-100 shadow-sm
+                                hover:shadow-md hover:-translate-y-1 transition-all duration-300">
                         <h4 class="font-bold text-forest-900 mb-1.5">{{ $source['name'] }}</h4>
                         <p class="text-sm text-text-500">{{ $source['desc'] }}</p>
                     </div>
@@ -124,17 +131,19 @@
     </section>
 
     {{-- Info Institusi --}}
-    <section class="py-12 lg:py-16 bg-white">
+    <section class="py-12 lg:py-24 bg-white">
         <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-            <x-section-heading
-                title="Institusi & Pembimbing"
-                align="left"
-            />
+            <div class="reveal">
+                <x-section-heading
+                    title="Institusi & Pembimbing"
+                    align="left"
+                />
+            </div>
 
-            <div class="bg-gradient-to-br from-forest-900 to-forest-700 rounded-2xl p-8 lg:p-10 text-cream-50">
+            <div class="reveal bg-gradient-to-br from-forest-900 to-forest-700 rounded-2xl p-8 lg:p-10 text-cream-50">
                 <div class="space-y-4">
                     <p class="text-cream-100/70 leading-relaxed">
-                        SIMAKSI dikembangkan sebagai Capstone Project semester 5. Project ini bertujuan
+                        SIMATRA dikembangkan sebagai Capstone Project semester 5. Project ini bertujuan
                         mengaplikasikan ilmu yang telah dipelajari selama perkuliahan dalam bentuk solusi
                         nyata untuk isu konservasi satwa liar di Indonesia.
                     </p>

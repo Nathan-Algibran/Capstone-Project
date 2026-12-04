@@ -35,6 +35,11 @@ class Species extends Model
         return $this->hasMany(ConflictIncident::class);
     }
 
+    public function habitatOccurrences(): HasMany
+    {
+        return $this->hasMany(HabitatOccurrence::class);
+    }
+
     public function getRouteKeyName(): string
     {
         return 'slug';

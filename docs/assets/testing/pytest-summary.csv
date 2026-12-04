@@ -1,0 +1,5 @@
+suite,command,passed,failed,errors,warnings,duration_s,log
+full,"py -3.14 -m pytest -q",130,0,0,1,54.47,pytest-full.log
+blackbox,"py -3.14 -m pytest -q -m blackbox",53,0,0,1,17.32,pytest-blackbox.log
+dataset,"py -3.14 -m pytest -q -m dataset",14,0,0,1,6.74,pytest-dataset.log
+e2e,"py -3.14 -m pytest -q -m e2e",4,0,0,1,46.72,pytest-e2e.log

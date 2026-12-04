@@ -101,13 +101,14 @@
 
     {{-- Map --}}
     <section class="py-8 lg:py-12 bg-cream-50">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
             <x-map-container
                 mapId="exploration-map"
                 :center="['lat' => -0.5, 'lng' => 101.5]"
                 :zoom="6"
                 height="600px"
                 :markers="$mapData->toArray()"
+                :habitatMarkers="$habitatMarkers->toArray()"
                 habitatLabel="Pulau Sumatra — Tutupan Lahan & Zona Konflik"
                 :geeData="$geeData"
                 :geeLegend="$geeLegend"
@@ -117,16 +118,16 @@
             {{-- Ringkasan --}}
             <div class="mt-6 grid grid-cols-2 lg:grid-cols-5 gap-4">
                 <div class="bg-white rounded-xl p-4 border border-cream-100 shadow-sm">
+                    <p class="text-2xl font-bold font-heading text-forest-900">{{ $habitatMarkers->count() }}</p>
+                    <p class="text-xs text-text-500 mt-1">Titik Habitat (GBIF)</p>
+                </div>
+                <div class="bg-white rounded-xl p-4 border border-cream-100 shadow-sm">
                     <p class="text-2xl font-bold font-heading text-forest-900">{{ $mapData->count() }}</p>
-                    <p class="text-xs text-text-500 mt-1">Titik Konflik Ditampilkan</p>
+                    <p class="text-xs text-text-500 mt-1">Titik Konflik</p>
                 </div>
                 <div class="bg-white rounded-xl p-4 border border-cream-100 shadow-sm">
-                    <p class="text-2xl font-bold font-heading text-forest-900">{{ $mapData->unique('nama')->count() }}</p>
-                    <p class="text-xs text-text-500 mt-1">Lokasi Berbeda</p>
-                </div>
-                <div class="bg-white rounded-xl p-4 border border-cream-100 shadow-sm">
-                    <p class="text-2xl font-bold font-heading text-forest-900">{{ $mapData->unique('spesies')->count() }}</p>
-                    <p class="text-xs text-text-500 mt-1">Spesies Terlibat</p>
+                    <p class="text-2xl font-bold font-heading text-forest-900">{{ $habitatMarkers->unique('spesies')->count() }}</p>
+                    <p class="text-xs text-text-500 mt-1">Spesies Tercatat</p>
                 </div>
                 <div class="bg-white rounded-xl p-4 border border-cream-100 shadow-sm">
                     <p class="text-2xl font-bold font-heading text-forest-900">{{ count($clusterCircles) }}</p>

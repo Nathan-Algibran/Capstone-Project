@@ -1,0 +1,14 @@
+digraph erd {
+  graph [rankdir=LR, bgcolor="white", pad="0.3", nodesep="0.38", ranksep="0.55", fontname="Arial", fontsize=10];
+  node [shape=record, style="rounded,filled", fontname="Arial", fontsize=9, color="#8aa68f", penwidth=1.1, fillcolor="#f7faf7", margin="0.08,0.06"];
+  edge [color="#56745f", arrowsize=0.65, penwidth=1.1, fontname="Arial", fontsize=8.5];
+
+  species [label="{species|id : bigint PK\l nama_ilmiah : varchar\l nama_umum : varchar\l slug : varchar UQ\l status_konservasi : varchar\l deskripsi : text\l habitat : varchar\l ancaman_utama : text\l foto_url : varchar\l jumlah_terdeteksi : int\l}"];
+  detections [label="{detections|id : bigint PK\l species_id : bigint FK\l foto_url : varchar\l confidence : decimal(5,2)\l lokasi_lat : decimal(10,7)\l lokasi_lng : decimal(10,7)\l lokasi_nama : varchar\l land_class_id : smallint\l land_class_label : varchar\l tipe : enum(habitat, konflik, unknown)\l cluster_id : int\l}"];
+  conflicts [label="{conflict_incidents|id : bigint PK\l species_id : bigint FK\l lokasi_lat : decimal(10,7)\l lokasi_lng : decimal(10,7)\l lokasi_nama : varchar\l tanggal : date\l sumber : varchar\l deskripsi : text\l land_class_id : smallint\l land_class_label : varchar\l cluster_id : int\l}"];
+  habitat [label="{habitat_occurrences|id : bigint PK\l species_id : bigint FK\l lat : decimal(10,6)\l lng : decimal(10,6)\l year : year\l basis : varchar(50)\l dataset : varchar\l locality : varchar\l gbif_id : bigint UQ\l}"];
+
+  species -> detections [label="1 : N"];
+  species -> conflicts [label="1 : N"];
+  species -> habitat [label="1 : N"];
+}
