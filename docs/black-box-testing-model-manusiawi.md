@@ -47,7 +47,7 @@ Pengujian dilakukan pada empat lapisan:
 Kami juga memakai tiga teknik dasar:
 
 - **Equivalence partitioning:** mengelompokkan input yang seharusnya berperilaku sama, misalnya semua gambar valid, semua file bukan gambar, dan semua file rusak.
-- **Boundary value analysis:** menguji nilai batas, misalnya file 0 byte, gambar berukuran sangat kecil, gambar berukuran sangat besar, dan confidence tepat di sekitar 0,5.
+- **Boundary value analysis:** menguji nilai batas, misalnya file 0 byte, gambar berukuran sangat kecil, gambar berukuran sangat besar, dan confidence tepat di sekitar 50%.
 - **Decision table:** memetakan kombinasi kondisi ke hasil yang seharusnya, misalnya file gambar yang terbaca tetapi pipeline gagal harus menghasilkan status 500, bukan 200.
 
 ---
@@ -120,29 +120,60 @@ Tingkat kebenaran 5 dari 14, yaitu **35,71%**. Angka ini **bukan** akurasi lapan
 
 | Foto | Sebenarnya | Ditebak | Confidence | Hasil |
 |---|---|---|---:|---|
-| `kuau-raja.jpg` | Kuau raja | Kuau raja | 1,0000 | Benar |
-| `kambing-hutan-sumatra.jpg` | Kambing hutan | Kambing hutan | 0,9945 | Benar |
-| `gajah-sumatra.png` | Gajah Sumatra | Kambing hutan | 0,9644 | Salah |
-| `beruang-madu.jpg` | Beruang madu | Kambing hutan | 0,9973 | Salah |
-| `landak-raya.jpg` | Landak raya | Landak raya | 0,9998 | Benar |
-| `monyet-ekor-panjang.jpg` | Monyet ekor panjang | Rusa sambar | 0,9947 | Salah |
-| `beruk.jpg` | Beruk | Beruk | 0,9996 | Benar |
-| `musang-leher-kuning.jpg` | Musang leher kuning | Beruang madu | 0,3709 | Unknown |
-| `kijang-muntjak.jpg` | Kijang | Harimau Sumatra | 0,7320 | Salah |
-| `musang-akar.jpg` | Musang akar | Kijang | 0,3224 | Unknown |
-| `harimau-sumatra.png` | Harimau Sumatra | Harimau Sumatra | 0,9997 | Benar |
-| `rusa-sambar.jpg` | Rusa sambar | Musang leher kuning | 0,3953 | Unknown |
-| `babi-hutan.jpg` | Babi hutan | Kambing hutan | 0,9985 | Salah |
-| `tapir-asia.png` | Tapir Asia | Babi hutan | 0,5295 | Salah |
+| `kuau-raja.jpg` | Kuau raja | Kuau raja | 100,00% | Benar |
+| `kambing-hutan-sumatra.jpg` | Kambing hutan | Kambing hutan | 99,45% | Benar |
+| `gajah-sumatra.png` | Gajah Sumatra | Kambing hutan | 96,44% | Salah |
+| `beruang-madu.jpg` | Beruang madu | Kambing hutan | 99,73% | Salah |
+| `landak-raya.jpg` | Landak raya | Landak raya | 99,98% | Benar |
+| `monyet-ekor-panjang.jpg` | Monyet ekor panjang | Rusa sambar | 99,47% | Salah |
+| `beruk.jpg` | Beruk | Beruk | 99,96% | Benar |
+| `musang-leher-kuning.jpg` | Musang leher kuning | Beruang madu | 37,09% | Unknown |
+| `kijang-muntjak.jpg` | Kijang | Harimau Sumatra | 73,20% | Salah |
+| `musang-akar.jpg` | Musang akar | Kijang | 32,24% | Unknown |
+| `harimau-sumatra.png` | Harimau Sumatra | Harimau Sumatra | 99,97% | Benar |
+| `rusa-sambar.jpg` | Rusa sambar | Musang leher kuning | 39,53% | Unknown |
+| `babi-hutan.jpg` | Babi hutan | Kambing hutan | 99,85% | Salah |
+| `tapir-asia.png` | Tapir Asia | Babi hutan | 52,95% | Salah |
 
-Tiga gambar dengan confidence di bawah 0,5 berhasil difilter menjadi unknown. Namun ada empat kesalahan dengan confidence minimal 0,9:
+Tiga gambar dengan confidence di bawah 50% berhasil difilter menjadi unknown. Namun ada empat kesalahan dengan confidence minimal 90%:
 
-- gajah Sumatra disebut kambing hutan dengan confidence 0,9644
-- beruang madu disebut kambing hutan dengan confidence 0,9973
-- monyet ekor panjang disebut rusa sambar dengan confidence 0,9947
-- babi hutan disebut kambing hutan dengan confidence 0,9985
+- gajah Sumatra disebut kambing hutan dengan confidence 96,44%
+- beruang madu disebut kambing hutan dengan confidence 99,73%
+- monyet ekor panjang disebut rusa sambar dengan confidence 99,47%
+- babi hutan disebut kambing hutan dengan confidence 99,85%
 
 Pola ini menunjukkan bahwa confidence tinggi tidak selalu berarti jawaban benar. Pada foto yang berbeda jauh dari data latih, model bisa sangat yakin tetapi salah.
+
+#### Mengapa empat kesalahan ini bisa sangat yakin
+
+Empat foto yang salah bukan foto camera trap. Foto stok punya cahaya, latar, sudut, dan susunan yang berbeda dari foto latihan. Model juga melihat seluruh foto, bukan hanya hewannya, jadi latar dan bentuk tubuh ikut memengaruhi jawaban.
+
+Untuk melihat penyebabnya, empat foto diuji ulang satu per satu. Hasilnya, model tidak ragu antara jawaban benar dan salah. Hampir semua keyakinannya justru jatuh ke satu jawaban yang salah.
+
+| Foto | Prediksi teratas | Confidence | Prediksi kedua | Prediksi ketiga | Kelas benar |
+|---|---|---:|---|---|---|
+| Gajah Sumatra | Kambing hutan | 96,44% | Babi hutan 3,28% | Tapir Asia 0,14% | Tidak masuk tiga teratas |
+| Beruang madu | Kambing hutan | 99,73% | Beruang madu 0,26% | Tapir Asia 0,01% | Peringkat kedua |
+| Monyet ekor panjang | Rusa sambar | 99,47% | Kijang 0,21% | Kambing hutan 0,09% | Tidak masuk tiga teratas |
+| Babi hutan | Kambing hutan | 99,85% | Landak raya 0,13% | Beruang madu 0,01% | Tidak masuk tiga teratas |
+
+Artinya, model tidak bingung antara jawaban benar dan salah. Dia justru sangat yakin pada satu jawaban yang salah. Pada tiga dari empat foto, jawaban yang benar bahkan tidak masuk tiga tebakan teratas. Jadi masalahnya bukan batas 50% yang terlalu rendah, tetapi model salah membaca foto yang berbeda dari foto latihnya.
+
+Kenapa bisa begitu? Ini penjelasan sederhananya:
+
+- **Gajah Sumatra → kambing hutan (96,44%).** Foto gajah diambil dari samping di jalan hutan. Model melihat badan besar, warna abu-abu, dan latar hijau. Bentuk itu mirip kambing hutan yang juga berkaki empat dan hidup di hutan. Model tidak fokus ke belalai atau gading.
+- **Beruang madu → kambing hutan (99,73%).** Beruang di foto berdiri tegak. Model melihat badan gelap dan dedaunan di sekitarnya. Bentuk tubuh dan latar itu yang mungkin dibaca, bukan ciri khas beruang. Buktinya, beruang madu hanya mendapat 0,26%, sedangkan kambing hutan 99,73%. Jadi ini bukan ragu sedikit.
+- **Monyet ekor panjang → rusa sambar (99,47%).** Ada tiga monyet di atas batang kayu. Wajah monyet tidak menjadi pusat perhatian karena ada beberapa individu. Model melihat keseluruhan foto: bulu cokelat, batang kayu, dan latar hijau. Akhirnya terlihat mirip rusa sambar yang juga berbulu cokelat.
+- **Babi hutan → kambing hutan (99,85%).** Babi hutan difoto dari samping di rumput. Bentuknya berkaki empat, gelap, dan berbulu. Model melihat kemiripan itu dengan kambing hutan. Moncong dan taringnya tidak cukup kuat untuk membedakan.
+
+Jadi, model bukan sedang bingung. Model justru "salah tapi yakin". Penyebab utamanya: foto stok berbeda dari foto camera trap yang dipakai untuk latihan. Cahaya, latar, sudut, dan ukuran hewan di foto stok tidak sama. Model juga melihat foto secara utuh, bukan hanya hewannya. Karena itu, confidence 99% bukan jaminan jawabannya benar.
+
+Dua catatan:
+
+1. **Kambing hutan bukan selalu jadi tebakan default.** Di data camera trap, 88,76% tebakan kambing hutan benar, dan 87,78% kambing hutan berhasil ditemukan.
+2. **Confidence yang bagus di data camera trap belum tentu bagus di foto stok.** Ukuran kalibrasi 0,0242 hanya berlaku di data uji camera trap, bukan di foto stok.
+
+Jadi, batas 50% hanya menyaring jawaban yang keyakinannya rendah. Batas itu tidak bisa mendeteksi foto yang berbeda dari data latih. Foto stok tetap bisa lolos dengan confidence 99%, sehingga hasil model tetap perlu dicek manusia.
 
 ---
 
@@ -157,9 +188,9 @@ Pola ini menunjukkan bahwa confidence tinggi tidak selalu berarti jawaban benar.
 | Macro F1 | 0,8316 | Rata-rata yang memberi bobot sama ke setiap kelas |
 | Weighted F1 | 0,8733 | Rata-rata yang mengikuti jumlah gambar per kelas |
 | Top-3 accuracy | 96,34% | Jawaban benar ada di tiga tebakan teratas |
-| Unknown pada threshold 0,5 | 9,03%, yaitu 212 gambar | Model memilih tidak menjawab |
+| Unknown pada threshold 50% | 9,03%, yaitu 212 gambar | Model memilih tidak menjawab |
 | Selective accuracy | 91,43% | Dari gambar yang berani dijawab, 91,43% benar |
-| High-confidence error | 51 gambar, 2,17% | Salah dengan confidence minimal 0,9 |
+| High-confidence error | 51 gambar, 2,17% | Salah dengan confidence minimal 90% |
 | Expected calibration error | 0,0242 | Semakin kecil, semakin baik |
 | Accuracy validation | 85,81% | Cocok dengan metadata checkpoint |
 
@@ -239,8 +270,15 @@ Sebagai eksplorasi, kami memisahkan 22 gambar dari 20 location yang tidak ada di
 
 Dua kesalahan yang tetap diberi label:
 
-- Tapir Asia disebut rusa sambar dengan confidence 0,9922
-- Tapir Asia disebut gajah Sumatra dengan confidence 0,6613
+- Tapir Asia disebut rusa sambar dengan confidence 99,22%
+- Tapir Asia disebut gajah Sumatra dengan confidence 66,13%
+
+Kenapa dua kesalahan ini terjadi?
+
+- **Tapir Asia → rusa sambar (99,22%).** Pada foto ini, tapir terlihat dari samping. Kepalanya gelap dan menunduk, sehingga belalai tidak terlihat jelas. Model hanya melihat badan besar, warna terang, dan latar hutan. Bentuk itu mirip rusa sambar. Bahkan tapir tidak masuk tiga tebakan teratas; tiga tebakan model adalah rusa sambar, beruk, dan kijang.
+- **Tapir Asia → gajah Sumatra (66,13%).** Pada foto ini, yang terlihat hanya kepala dan bahu tapir. Belalainya terlihat jelas, dan kepala besar berwarna abu-abu itu mirip gajah. Model memilih gajah Sumatra dengan 66,13%, tetapi tapir masih ada di posisi kedua. Karena 66,13% masih di atas batas 50%, hasilnya tetap diberi label gajah, bukan unknown.
+
+Jadi, dua kesalahan ini bukan karena model tidak mengenal tapir. Pada foto kedua, tapir justru ada di posisi kedua. Masalahnya, model melihat foto secara utuh dan ciri yang paling menonjol bisa menyesatkan. Batas 50% juga tidak menyelamatkan karena 66,13% masih lolos.
 
 Angka 81,82% terlihat sejalan dengan 87,00%, tetapi rentang keyakinannya sangat lebar, yaitu 61,48% sampai 92,69%. Beberapa kelas hanya diwakili satu gambar. Karena itu, angka ini hanya boleh disebut **gambaran awal**, bukan estimasi generalisasi.
 
@@ -292,18 +330,23 @@ Kelas dengan jumlah gambar sedikit juga memiliki rentang keyakinan lebar. Contoh
 | Beruk | Kuau raja | 9 |
 | Kuau raja | Babi hutan | 8 |
 
+Tabel ini menghitung tebakan mentah model, termasuk tebakan yang akhirnya menjadi `unknown` karena confidence di bawah 50%. Jadi, tidak semua angka di tabel menjadi jawaban final.
+
 Pola utamanya:
 
-1. **Beruk sering tertukar dengan babi hutan dan monyet ekor panjang.** Ini kesalahan terbesar.
-2. **Kijang sering disebut babi atau rusa.** Kemungkinan karena bentuk tubuh, warna, atau latar yang mirip.
-3. **Babi hutan dan rusa sering menjadi tebakan default.** Keduanya punya recall tinggi tetapi precision rendah.
-4. **Sebagian kesalahan bisa berasal dari label noise.** Ada gambar yang sama dengan label berbeda, dan ada kemungkinan hewan lain muncul di latar.
+1. **Banyak foto kurang jelas.** Banyak kesalahan terjadi pada foto malam yang blur, hewan jauh atau kecil, atau tubuh hewan hanya terlihat sebagian. Model kehilangan ciri penting seperti wajah, ekor, tanduk, atau pola bulu.
+2. **Beruk sering disebut babi hutan (42).** Beruk dan babi hutan sama-sama gelap, berbadan besar, dan berkaki empat. Kalau foto blur atau hewan terlihat dari samping/belakang, model lebih mudah menebak dari bentuk tubuh dan latar, bukan dari wajah atau ekor.
+3. **Beruk sering disebut monyet ekor panjang (41).** Keduanya masih keluarga monyet. Bentuk tubuh dan bulunya mirip. Dari sudut tertentu, wajah dan ekor tidak terlihat, sehingga model sulit membedakan.
+4. **Kijang sering disebut babi hutan (17) atau rusa sambar (13).** Kijang adalah rusa kecil, sedangkan rusa sambar lebih besar. Saat cahaya buruk atau kijang menunduk, ukuran tubuh dan tanduknya tidak jelas. Model lalu memilih mamalia hutan yang paling mirip.
+5. **Babi hutan dan rusa sering jadi tebakan default.** Babi hutan punya banyak contoh di data latihan, sedangkan rusa sambar mirip kijang. Model jadi sering memilih keduanya. Akibatnya, keduanya sering benar, tetapi juga sering muncul sebagai jawaban yang salah.
+6. **Beruk vs kuau raja (9) dan kuau raja vs babi hutan (8).** Kemungkinan besar karena foto gelap, blur, hewan hanya terlihat sebagian, atau ada hewan lain di latar. Jumlahnya kecil dan sebagian akhirnya menjadi unknown, jadi perlu dicek satu per satu.
+7. **Sebagian kesalahan bisa berasal dari label yang keliru.** Ada gambar yang sama dengan label berbeda, dan ada kemungkinan hewan lain muncul di latar. Black box testing tidak bisa memastikan hal ini.
 
-Black box testing tidak bisa memastikan penyebabnya. Yang bisa dilakukan adalah audit label dan pemeriksaan visual pada gambar yang salah.
+Jadi, angka di tabel bukan bukti bahwa model benar-benar "mengira" beruk adalah babi. Sering kali model hanya kekurangan ciri yang jelas pada foto. Yang bisa dilakukan adalah memeriksa ulang gambar yang salah dan mengaudit labelnya.
 
 ### 6.7 Threshold dan arti confidence
 
-Model memakai threshold 0,5. Jika confidence tertinggi di bawah 0,5, hasilnya menjadi `tidak_teridentifikasi`.
+Model memakai threshold 50% (0,5 pada kode). Jika confidence tertinggi di bawah 50%, hasilnya menjadi `tidak_teridentifikasi`.
 
 | Hal | Nilai | Arti |
 |---|---:|---|
@@ -311,22 +354,22 @@ Model memakai threshold 0,5. Jika confidence tertinggi di bawah 0,5, hasilnya me
 | Coverage | 90,97%, 2.135 gambar | Model berani menjawab |
 | Selective accuracy | 91,43% | Dari yang dijawab, 91,43% benar |
 | Accuracy at threshold | 83,17% | Jika unknown dihitung salah, accuracy turun |
-| High-confidence error | 51 gambar, 2,17% | Salah meski confidence minimal 0,9 |
+| High-confidence error | 51 gambar, 2,17% | Salah meski confidence minimal 90% |
 | ECE | 0,0242 | Kalibrasi cukup baik pada test set |
 
-Kalibrasi yang baik berarti confidence model cukup dekat dengan kenyataan. Mean confidence 0,8849 berdekatan dengan accuracy 0,8700. ECE 0,0242 juga kecil. Namun masih ada 51 kesalahan dengan confidence minimal 0,9.
+Kalibrasi yang baik berarti confidence model cukup dekat dengan kenyataan. Mean confidence 88,49% berdekatan dengan accuracy 87,00%. ECE 0,0242 juga kecil. Namun masih ada 51 kesalahan dengan confidence minimal 90%.
 
 Contoh kesalahan berkeyakinan tinggi:
 
 | Confidence | Sebenarnya | Disebut |
 |---:|---|---|
-| 0,9995 | Kijang | Beruang madu |
-| 0,9994 | Kijang | Rusa sambar |
-| 0,9964 | Beruk | Monyet ekor panjang |
-| 0,9922 | Tapir Asia | Rusa sambar |
-| 0,9913 | Beruang madu | Tapir Asia |
+| 99,95% | Kijang | Beruang madu |
+| 99,94% | Kijang | Rusa sambar |
+| 99,64% | Beruk | Monyet ekor panjang |
+| 99,22% | Tapir Asia | Rusa sambar |
+| 99,13% | Beruang madu | Tapir Asia |
 
-Karena itu, confidence tidak boleh dijadikan satu-satunya dasar untuk menerima hasil secara otomatis. Pada foto stok di luar domain, empat kesalahan terjadi dengan confidence minimal 0,9.
+Karena itu, confidence tidak boleh dijadikan satu-satunya dasar untuk menerima hasil secara otomatis. Pada foto stok di luar domain, empat kesalahan terjadi dengan confidence minimal 90%.
 
 ### 6.8 Klaim yang boleh dan tidak boleh dibuat
 
@@ -338,7 +381,7 @@ Karena itu, confidence tidak boleh dijadikan satu-satunya dasar untuk menerima h
 | Model hanya 35,71% akurat di lapangan | Tidak | 35,71% berasal dari 14 foto stok OOD, bukan data lapangan |
 | Kontrak API `/predict` sudah sesuai | Boleh | 17 test kontrak lulus |
 | Confidence terkalibrasi pada test split | Boleh | ECE 0,0242 |
-| Confidence terkalibrasi pada domain baru | Belum | 4 dari 14 foto stok salah dengan confidence minimal 0,9 |
+| Confidence terkalibrasi pada domain baru | Belum | 4 dari 14 foto stok salah dengan confidence minimal 90% |
 | Performa detektor sudah terukur | Belum | End-to-end hanya tiga gambar, tanpa ground truth bbox |
 | Model siap produksi tanpa batas unggahan | Belum | Tidak ada batas ukuran file |
 
@@ -350,13 +393,13 @@ End-to-end berarti foto dimasukkan ke pipeline asli, MegaDetector mencari hewan,
 
 | Foto | Deteksi | Detection confidence | Spesies | Classification confidence | Hasil |
 |---|---:|---|---|---:|---|
-| Harimau Sumatra | 1 | 0,9217 | Harimau Sumatra | 0,9997 | Benar |
-| Gajah Sumatra | 1 | 0,9651 | Kambing hutan | 0,9644 | Salah |
-| Beruk | 3 | 0,9297; 0,7876; 0,3623 | Beruk | 0,9996 | Benar |
+| Harimau Sumatra | 1 | 92,17% | Harimau Sumatra | 99,97% | Benar |
+| Gajah Sumatra | 1 | 96,51% | Kambing hutan | 96,44% | Salah |
+| Beruk | 3 | 92,97%; 78,76%; 36,23% | Beruk | 99,96% | Benar |
 
-Semua deteksi memiliki bbox yang valid, dengan `x1 < x2` dan `y1 < y2`. Detection confidence juga di atas 0,1. Spesies yang keluar selalu termasuk 14 kelas atau `tidak_teridentifikasi`.
+Semua deteksi memiliki bbox yang valid, dengan `x1 < x2` dan `y1 < y2`. Detection confidence juga di atas 10%. Spesies yang keluar selalu termasuk 14 kelas atau `tidak_teridentifikasi`.
 
-MegaDetector berhasil menemukan hewan pada ketiga foto. Kesalahan pada gajah berasal dari classifier, bukan dari detektor, karena detektor sudah menemukan gajah dengan confidence 0,9651.
+MegaDetector berhasil menemukan hewan pada ketiga foto. Kesalahan pada gajah berasal dari classifier, bukan dari detektor, karena detektor sudah menemukan gajah dengan confidence 96,51%.
 
 Namun tiga foto bukan ukuran performa detektor. Evaluasi penuh pada 2.347 gambar tidak dijalankan karena MegaDetector membutuhkan sekitar 3,5 detik per gambar di CPU, atau sekitar 2,3 jam. Selain itu, belum ada ground truth bbox, sehingga precision dan recall detektor belum bisa dihitung.
 
@@ -369,16 +412,16 @@ Namun tiga foto bukan ukuran performa detektor. Evaluasi penuh pada 2.347 gambar
 1. **Kontrak API konsisten.** Validasi file, status HTTP, bentuk response, jumlah deteksi, nama file, dan pembersihan file sementara semuanya lulus 17 test.
 2. **Akurasi pada test split WCS cukup tinggi.** 87,00% dengan rentang 85,58% sampai 88,30%, dan top-3 96,34%.
 3. **Validation cocok dengan checkpoint.** Accuracy 85,81% sama dengan `val_acc` pada checkpoint, sehingga pipeline evaluasi dapat dipercaya.
-4. **Kalibrasi pada test set baik.** ECE 0,0242 dan mean confidence 0,8849 berdekatan dengan accuracy 0,8700.
-5. **Threshold 0,5 berguna.** 9,03% gambar menjadi unknown, dan selective accuracy naik menjadi 91,43%.
+4. **Kalibrasi pada test set baik.** ECE 0,0242 dan mean confidence 88,49% berdekatan dengan accuracy 87,00%.
+5. **Threshold 50% berguna.** 9,03% gambar menjadi unknown, dan selective accuracy naik menjadi 91,43%.
 
 ### Yang perlu diperbaiki
 
 1. **Split belum independen.** 76,98% gambar test berbagi location dan tanggal dengan train, dan hanya 22 gambar berasal dari lokasi baru.
 2. **Ada duplikat dan label bertentangan.** 18 gambar test identik dengan train, 10 di antaranya berlabel berbeda.
 3. **Kelas tertentu lemah.** Beruk sering tidak ditemukan; monyet ekor panjang, rusa, babi, dan musang sering menjadi tebakan berlebihan.
-4. **Kesalahan berkeyakinan tinggi masih ada.** 51 gambar salah dengan confidence minimal 0,9.
-5. **Foto stok OOD jauh lebih sulit.** Hanya 5 dari 14 benar, dan 4 kesalahan berconfidence minimal 0,9.
+4. **Kesalahan berkeyakinan tinggi masih ada.** 51 gambar salah dengan confidence minimal 90%.
+5. **Foto stok OOD jauh lebih sulit.** Hanya 5 dari 14 benar, dan 4 kesalahan berconfidence minimal 90%.
 6. **Detektor belum diukur.** End-to-end tiga gambar hanya smoke test, bukan precision dan recall detektor.
 7. **Belum ada batas ukuran unggahan.** Gambar besar diterima tanpa batas.
 8. **Satu label dipakai untuk seluruh gambar.** Jika satu gambar berisi beberapa spesies, semua deteksi mendapat label yang sama.
@@ -445,7 +488,7 @@ Namun tiga foto bukan ukuran performa detektor. Evaluasi penuh pada 2.347 gambar
 | Macro F1 | Rata-rata F1 yang memberi bobot sama ke setiap kelas, sehingga kelas langka tidak tenggelam |
 | Weighted F1 | Rata-rata F1 yang mengikuti jumlah gambar per kelas |
 | Confidence | Tingkat keyakinan model pada jawabannya, belum tentu benar |
-| Threshold | Batas confidence untuk menerima jawaban; di bawah 0,5 menjadi unknown |
+| Threshold | Batas confidence untuk menerima jawaban; di bawah 50% menjadi unknown |
 | Unknown | Model memilih tidak menjawab karena confidence terlalu rendah |
 | Coverage | Persentase gambar yang berani dijawab model |
 | Selective accuracy | Akurasi hanya pada gambar yang dijawab |

@@ -66,9 +66,9 @@ Di luar ruang lingkup:
 | Ukuran file | 0 byte dan gambar valid | 400 dan 200 |
 | Dimensi gambar | 64 x 64 dan 3000 x 2000 | 200 dan 200 |
 | Jumlah deteksi | 0, 1, 2, 5 | `num_detections` sesuai |
-| Classification threshold | 0,3224, 0,3709, 0,3953, 0,5295 | di bawah 0,5 menjadi unknown, di atas 0,5 menjadi kelas |
-| Detection threshold | 0,3623 sampai 0,9651 | seluruhnya di atas 0,1 sehingga lolos |
-| Confidence response | 0,0 sampai 1,0 | tidak ada nilai di luar rentang |
+| Classification threshold | 32,24%, 37,09%, 39,53%, 52,95% | di bawah 50% menjadi unknown, di atas 50% menjadi kelas |
+| Detection threshold | 36,23% sampai 96,51% | seluruhnya di atas 10% sehingga lolos |
+| Confidence response | 0% sampai 100% | tidak ada nilai di luar rentang |
 
 ### 3.3 Decision table API
 
@@ -87,7 +87,7 @@ Metrik pada bagian ini dihitung dari 14 citra foto stok, satu citra per kelas:
 2. Unknown rate, yaitu jumlah output `tidak_teridentifikasi` dibagi 14.
 3. Mean confidence, yaitu rata-rata probabilitas maksimum.
 4. Mean confidence prediksi dikenal, yaitu rata-rata tanpa kelas unknown.
-5. High-confidence error, yaitu prediksi salah dengan confidence minimal 0,9.
+5. High-confidence error, yaitu prediksi salah dengan confidence minimal 90%.
 
 Ambang regresi yang dipakai:
 
@@ -168,20 +168,20 @@ File: `tests/python/test_blackbox_model.py`, 22 test. Evaluasi test set WCS pada
 
 | Citra | Kelas sebenarnya | Prediksi mentah | Keputusan threshold | Confidence | Status |
 |---|---|---|---|---|---|
-| `kuau-raja.jpg` | `argusianus_argus` | `argusianus_argus` | `argusianus_argus` | 1,0000 | Benar |
-| `kambing-hutan-sumatra.jpg` | `capricornis_sumatraensis` | `capricornis_sumatraensis` | `capricornis_sumatraensis` | 0,9945 | Benar |
-| `gajah-sumatra.png` | `elephas_maximus` | `capricornis_sumatraensis` | `capricornis_sumatraensis` | 0,9644 | Salah |
-| `beruang-madu.jpg` | `helarctos_malayanus` | `capricornis_sumatraensis` | `capricornis_sumatraensis` | 0,9973 | Salah |
-| `landak-raya.jpg` | `hystrix_brachyura` | `hystrix_brachyura` | `hystrix_brachyura` | 0,9998 | Benar |
-| `monyet-ekor-panjang.jpg` | `macaca_fascicularis` | `rusa_unicolor` | `rusa_unicolor` | 0,9947 | Salah |
-| `beruk.jpg` | `macaca_nemestrina` | `macaca_nemestrina` | `macaca_nemestrina` | 0,9996 | Benar |
-| `musang-leher-kuning.jpg` | `martes_flavigula` | `helarctos_malayanus` | `tidak_teridentifikasi` | 0,3709 | Unknown |
-| `kijang-muntjak.jpg` | `muntiacus_muntjak` | `panthera_tigris` | `panthera_tigris` | 0,7320 | Salah |
-| `musang-akar.jpg` | `paguma_larvata` | `muntiacus_muntjak` | `tidak_teridentifikasi` | 0,3224 | Unknown |
-| `harimau-sumatra.png` | `panthera_tigris` | `panthera_tigris` | `panthera_tigris` | 0,9997 | Benar |
-| `rusa-sambar.jpg` | `rusa_unicolor` | `martes_flavigula` | `tidak_teridentifikasi` | 0,3953 | Unknown |
-| `babi-hutan.jpg` | `sus_scrofa` | `capricornis_sumatraensis` | `capricornis_sumatraensis` | 0,9985 | Salah |
-| `tapir-asia.png` | `tapirus_indicus` | `sus_scrofa` | `sus_scrofa` | 0,5295 | Salah |
+| `kuau-raja.jpg` | `argusianus_argus` | `argusianus_argus` | `argusianus_argus` | 100,00% | Benar |
+| `kambing-hutan-sumatra.jpg` | `capricornis_sumatraensis` | `capricornis_sumatraensis` | `capricornis_sumatraensis` | 99,45% | Benar |
+| `gajah-sumatra.png` | `elephas_maximus` | `capricornis_sumatraensis` | `capricornis_sumatraensis` | 96,44% | Salah |
+| `beruang-madu.jpg` | `helarctos_malayanus` | `capricornis_sumatraensis` | `capricornis_sumatraensis` | 99,73% | Salah |
+| `landak-raya.jpg` | `hystrix_brachyura` | `hystrix_brachyura` | `hystrix_brachyura` | 99,98% | Benar |
+| `monyet-ekor-panjang.jpg` | `macaca_fascicularis` | `rusa_unicolor` | `rusa_unicolor` | 99,47% | Salah |
+| `beruk.jpg` | `macaca_nemestrina` | `macaca_nemestrina` | `macaca_nemestrina` | 99,96% | Benar |
+| `musang-leher-kuning.jpg` | `martes_flavigula` | `helarctos_malayanus` | `tidak_teridentifikasi` | 37,09% | Unknown |
+| `kijang-muntjak.jpg` | `muntiacus_muntjak` | `panthera_tigris` | `panthera_tigris` | 73,20% | Salah |
+| `musang-akar.jpg` | `paguma_larvata` | `muntiacus_muntjak` | `tidak_teridentifikasi` | 32,24% | Unknown |
+| `harimau-sumatra.png` | `panthera_tigris` | `panthera_tigris` | `panthera_tigris` | 99,97% | Benar |
+| `rusa-sambar.jpg` | `rusa_unicolor` | `martes_flavigula` | `tidak_teridentifikasi` | 39,53% | Unknown |
+| `babi-hutan.jpg` | `sus_scrofa` | `capricornis_sumatraensis` | `capricornis_sumatraensis` | 99,85% | Salah |
+| `tapir-asia.png` | `tapirus_indicus` | `sus_scrofa` | `sus_scrofa` | 52,95% | Salah |
 
 ### 6.2 Metrik foto stok
 
@@ -189,14 +189,34 @@ File: `tests/python/test_blackbox_model.py`, 22 test. Evaluasi test set WCS pada
 |---|---|
 | Top-1 accuracy | 5 dari 14, yaitu 35,71 persen |
 | Unknown rate | 3 dari 14, yaitu 21,43 persen |
-| Mean confidence semua prediksi | 0,8070 |
-| Mean confidence prediksi dikenal | 0,9282 |
+| Mean confidence semua prediksi | 80,70% |
+| Mean confidence prediksi dikenal | 92,82% |
 | Prediksi benar | 5 |
 | Prediksi salah | 6 |
 | Prediksi unknown | 3 |
-| High-confidence error, confidence minimal 0,9 | 4 |
+| High-confidence error, confidence minimal 90% | 4 |
 
-Prediksi benar berasal dari kuau raja, kambing hutan, landak raya, beruk, dan harimau Sumatra. Tiga citra dengan confidence di bawah 0,5 berhasil difilter menjadi unknown. Namun empat kesalahan tetap terjadi dengan confidence di atas 0,9.
+Prediksi benar berasal dari kuau raja, kambing hutan, landak raya, beruk, dan harimau Sumatra. Tiga citra dengan confidence di bawah 50% berhasil difilter menjadi unknown. Namun empat kesalahan tetap terjadi dengan confidence di atas 90%.
+
+#### 6.2.1 Analisis empat high-confidence error
+
+Classifier diuji langsung pada empat foto utuh dengan checkpoint dan transformasi yang sama, tanpa MegaDetector, karena pipeline juga mengklasifikasi foto utuh. Tiga probabilitas teratas menunjukkan bahwa model tidak sedang ragu antara kelas benar dan kelas salah; hampir seluruh massa probabilitas jatuh ke satu kelas yang salah.
+
+| Citra | Prediksi teratas | Confidence | Prediksi kedua | Prediksi ketiga | Kelas benar |
+|---|---|---:|---|---|---|
+| Gajah Sumatra | `capricornis_sumatraensis` | 96,44% | `sus_scrofa` 3,28% | `tapirus_indicus` 0,14% | Tidak masuk tiga teratas |
+| Beruang madu | `capricornis_sumatraensis` | 99,73% | `helarctos_malayanus` 0,26% | `tapirus_indicus` 0,01% | Peringkat kedua |
+| Monyet ekor panjang | `rusa_unicolor` | 99,47% | `muntiacus_muntjak` 0,21% | `capricornis_sumatraensis` 0,09% | Tidak masuk tiga teratas |
+| Babi hutan | `capricornis_sumatraensis` | 99,85% | `hystrix_brachyura` 0,13% | `helarctos_malayanus` 0,01% | Tidak masuk tiga teratas |
+
+Faktor yang paling mungkin:
+
+- **Domain shift.** Foto stok memakai pencahayaan, kedalaman bidang, latar, dan komposisi yang berbeda dari camera trap. Model tidak dilatih pada distribusi tersebut.
+- **Klasifikasi foto utuh.** `api.py` mengklasifikasi seluruh foto, bukan crop bounding box. Latar dan proporsi tubuh hewan ikut menjadi fitur.
+- **Softmax tanpa kelas OOD.** Model wajib memilih satu dari 14 kelas. Tidak ada kelas "bukan 14 spesies" dan tidak ada detektor OOD; threshold 50% hanya menolak probabilitas rendah.
+- **Kemiripan visual dangkal.** Gajah, beruang, monyet, dan babi hutan pada foto stok memiliki siluet, warna bulu, atau latar yang mirip dengan kelas kambing hutan atau rusa sambar. Model tampaknya memakai bentuk tubuh dan latar, bukan ciri diagnostik seperti belalai, moncong, atau wajah primata.
+
+Pada test set WCS, precision kambing hutan 88,76% dan recall 87,78%, sehingga kelas ini tidak selalu menjadi tebakan default. Yang berubah adalah domain input, bukan ambang keputusan. Karena itu, hasil foto stok tidak boleh dipakai untuk mengukur akurasi lapangan, dan confidence tinggi pada foto OOD tidak boleh dipakai sebagai dasar auto-accept.
 
 ### 6.3 Hasil test properti
 
@@ -207,8 +227,8 @@ Prediksi benar berasal dari kuau raja, kambing hutan, landak raya, beruk, dan ha
 | Baseline accuracy | minimal 0,30 | Lulus |
 | Batas unknown rate | maksimal 0,50 | Lulus |
 | Label valid | selalu kelas model atau `tidak_teridentifikasi` | Lulus |
-| Threshold produksi | confidence di bawah 0,5 menjadi unknown | Lulus |
-| Mean confidence | di atas 0,5 | Lulus |
+| Threshold produksi | confidence di bawah 50% menjadi unknown | Lulus |
+| Mean confidence | di atas 50% | Lulus |
 | Prediksi stabil | lima kasus benar tidak berubah | Lulus |
 
 ### 6.4 Evaluasi pada test set WCS
@@ -280,12 +300,12 @@ Duplikat byte-identik tidak menaikkan accuracy. Dari 18 citra test yang identik 
 | Weighted recall | 0,8700 | 0,8581 |
 | Weighted F1 | 0,8733 | 0,8609 |
 | Top-3 accuracy | 0,9634 | 0,9570 |
-| Mean confidence | 0,8849 | 0,8791 |
-| Unknown rate pada threshold 0,5 | 9,03 persen | 9,33 persen |
+| Mean confidence | 88,49% | 87,91% |
+| Unknown rate pada threshold 50% | 9,03 persen | 9,33 persen |
 | Coverage | 90,97 persen | 90,67 persen |
 | Accuracy at threshold, unknown dihitung salah | 0,8317 | 0,8242 |
 | Selective accuracy | 0,9143 | 0,9090 |
-| High-confidence error, confidence minimal 0,9 | 51 | 38 |
+| High-confidence error, confidence minimal 90% | 51 | 38 |
 | Expected calibration error, 10 bin | 0,0242 | 0,0276 |
 | Brier multiclass | 0,1877 | 0,1947 |
 
@@ -327,6 +347,8 @@ Kelas dengan support kecil memiliki confidence interval lebar. Contohnya, recall
 | 9 | `macaca_nemestrina` | `argusianus_argus` |
 | 8 | `argusianus_argus` | `sus_scrofa` |
 
+Angka pada tabel adalah `raw_label` sebelum threshold. Setelah threshold 50%, sebagian berubah menjadi unknown; misalnya `macaca_nemestrina` → `sus_scrofa` turun dari 42 menjadi 24 prediksi final.
+
 Pola utama:
 
 1. `macaca_nemestrina` memiliki precision 0,9526 tetapi recall 0,7743. Model jarang salah ketika memprediksi beruk, tetapi sering melewatkan beruk. Sebanyak 42 citra beruk diprediksi sebagai babi hutan dan 41 sebagai monyet ekor panjang.
@@ -339,25 +361,25 @@ Pola utama:
 
 | Metrik | Nilai |
 |---|---:|
-| Unknown rate pada threshold 0,5 | 9,03 persen, yaitu 212 citra |
+| Unknown rate pada threshold 50% | 9,03 persen, yaitu 212 citra |
 | Coverage | 90,97 persen, yaitu 2.135 citra |
 | Selective accuracy | 0,9143 |
 | Accuracy at threshold, unknown dihitung salah | 0,8317 |
 | Expected calibration error, 10 bin | 0,0242 |
 | Brier multiclass | 0,1877 |
-| High-confidence error, confidence minimal 0,9 | 51, yaitu 2,17 persen |
+| High-confidence error, confidence minimal 90% | 51, yaitu 2,17 persen |
 
 Selective accuracy dihitung dari citra yang tidak menjadi unknown, sedangkan accuracy at threshold menghitung unknown sebagai prediksi salah.
 
-Kalibrasi pada test set tergolong baik: mean confidence 0,8849 berdekatan dengan accuracy 0,8700, dan ECE 0,0242. ECE mengukur selisih rata-rata antara confidence dan akurasi per bin, sedangkan Brier multiclass mengukur mean squared error antara vektor probabilitas dan label one-hot. Semakin kecil nilainya, semakin baik. Meskipun begitu, masih ada 51 kesalahan dengan confidence minimal 0,9. Contohnya:
+Kalibrasi pada test set tergolong baik: mean confidence 88,49% berdekatan dengan accuracy 87,00%, dan ECE 0,0242. ECE mengukur selisih rata-rata antara confidence dan akurasi per bin, sedangkan Brier multiclass mengukur mean squared error antara vektor probabilitas dan label one-hot. Semakin kecil nilainya, semakin baik. Meskipun begitu, masih ada 51 kesalahan dengan confidence minimal 90%. Contohnya:
 
 | Confidence | Sebenarnya | Diprediksi |
 |---:|---|---|
-| 0,9995 | `muntiacus_muntjak` | `helarctos_malayanus` |
-| 0,9994 | `muntiacus_muntjak` | `rusa_unicolor` |
-| 0,9964 | `macaca_nemestrina` | `macaca_fascicularis` |
-| 0,9922 | `tapirus_indicus` | `rusa_unicolor` |
-| 0,9913 | `helarctos_malayanus` | `tapirus_indicus` |
+| 99,95% | `muntiacus_muntjak` | `helarctos_malayanus` |
+| 99,94% | `muntiacus_muntjak` | `rusa_unicolor` |
+| 99,64% | `macaca_nemestrina` | `macaca_fascicularis` |
+| 99,22% | `tapirus_indicus` | `rusa_unicolor` |
+| 99,13% | `helarctos_malayanus` | `tapirus_indicus` |
 
 Confidence tidak boleh dipakai sebagai satu-satunya dasar auto-accept. Pada foto stok OOD, kesalahan berkeyakinan tinggi jauh lebih sering terjadi.
 
@@ -380,7 +402,7 @@ Confidence tidak boleh dipakai sebagai satu-satunya dasar auto-accept. Pada foto
 | Model mencapai 35,71 persen pada foto web | Didukung hanya sebagai smoke test OOD | 14 citra, satu per kelas |
 | Kontrak API `/predict` sesuai | Didukung | 17 test kontrak |
 | Confidence terkalibrasi pada test split | Didukung | ECE 0,0242 |
-| Confidence terkalibrasi pada OOD | Tidak didukung | 4 dari 14 foto stok salah dengan confidence minimal 0,9 |
+| Confidence terkalibrasi pada OOD | Tidak didukung | 4 dari 14 foto stok salah dengan confidence minimal 90% |
 | Performa detektor terukur | Tidak didukung | End-to-end hanya tiga citra, tanpa ground truth bbox |
 | Model siap produksi tanpa batas upload | Tidak didukung | Tidak ada batas ukuran; gambar 3000 x 2000 diterima |
 
@@ -399,7 +421,12 @@ Sebagai gambaran awal, 22 citra test dari 20 location yang tidak ada di train di
 | Selective accuracy | 0,9000 |
 | Salah dengan label | 2 |
 
-Dua kesalahan dengan label adalah `tapirus_indicus` diprediksi `rusa_unicolor` dengan confidence 0,9922 dan `tapirus_indicus` diprediksi `elephas_maximus` dengan confidence 0,6613.
+Dua kesalahan dengan label adalah `tapirus_indicus` diprediksi `rusa_unicolor` dengan confidence 99,22% dan `tapirus_indicus` diprediksi `elephas_maximus` dengan confidence 66,13%.
+
+Penyebab yang paling mungkin:
+
+- Pada citra pertama, kepala tapir gelap dan menunduk sehingga belalai tidak terlihat. Top-3 prediksi adalah `rusa_unicolor`, `macaca_nemestrina`, dan `muntiacus_muntjak`; `tapirus_indicus` tidak masuk top-3. Model kemungkinan memakai siluet tubuh dan latar, bukan ciri khas tapir.
+- Pada citra kedua, hanya kepala dan bahu tapir yang terlihat. Belalai tapir mirip belalai gajah, dan top-3 prediksi adalah `elephas_maximus`, `tapirus_indicus`, lalu `rusa_unicolor`. Confidence 66,13% masih di atas threshold 50%, sehingga hasilnya menjadi label gajah, bukan unknown.
 
 Angka 0,8182 tidak boleh dipakai sebagai estimasi generalisasi. Rentang keyakinannya sangat lebar, kelas yang tersedia tidak lengkap, dan sebagian kelas hanya memiliki satu citra. Hasil ini hanya menunjukkan bahwa performa pada 22 citra lokasi baru tidak langsung anjlok, bukan bahwa model sudah teruji di lokasi baru.
 
@@ -409,11 +436,11 @@ File: `tests/python/test_blackbox_e2e.py`, 4 test. Pipeline asli dijalankan pada
 
 | Citra | Jumlah deteksi | Detection confidence | Spesies hasil | Classification confidence | Status |
 |---|---:|---|---|---:|---|
-| `harimau-sumatra.png` | 1 | 0,9217 | `panthera_tigris` | 0,9997 | Benar |
-| `gajah-sumatra.png` | 1 | 0,9651 | `capricornis_sumatraensis` | 0,9644 | Salah |
-| `beruk.jpg` | 3 | 0,9297, 0,7876, 0,3623 | `macaca_nemestrina` | 0,9996 | Benar |
+| `harimau-sumatra.png` | 1 | 92,17% | `panthera_tigris` | 99,97% | Benar |
+| `gajah-sumatra.png` | 1 | 96,51% | `capricornis_sumatraensis` | 96,44% | Salah |
+| `beruk.jpg` | 3 | 92,97%, 78,76%, 36,23% | `macaca_nemestrina` | 99,96% | Benar |
 
-Seluruh deteksi memiliki bbox valid, `x1 < x2`, `y1 < y2`, detection confidence minimal 0,1, dan spesies yang termasuk daftar kelas atau unknown.
+Seluruh deteksi memiliki bbox valid, `x1 < x2`, `y1 < y2`, detection confidence minimal 10%, dan spesies yang termasuk daftar kelas atau unknown.
 
 MegaDetector berhasil menemukan hewan pada ketiga citra. Kesalahan pada gajah berasal dari classifier, bukan detektor.
 
@@ -431,7 +458,7 @@ Evaluasi end-to-end pada 2.347 citra test tidak dijalankan penuh karena MegaDete
 | 6 | Kesalahan terkonsentrasi pada beruk dan kijang | 42 beruk diprediksi babi, 41 beruk diprediksi monyet ekor panjang, 17 kijang diprediksi babi, 13 kijang diprediksi rusa | Perlu audit label, hard negative, dan data tambahan untuk kelas ini |
 | 7 | Kelas minoritas memiliki confidence interval lebar | Support 36 sampai 48; recall `paguma_larvata` 0,833 dengan CI 0,681–0,921; `martes_flavigula` 0,800 dengan CI 0,662–0,891 | Klaim performa per kelas langka harus hati-hati |
 | 8 | Kalibrasi baik pada test set | ECE 0,0242; mean confidence 0,8849 berdekatan dengan accuracy 0,8700 | Namun 51 error memiliki confidence minimal 0,9; confidence tidak cukup untuk auto-accept |
-| 9 | Threshold 0,5 menukar coverage dengan akurasi | Unknown rate 9,03 persen; selective accuracy 91,43 persen; accuracy at threshold 83,17 persen | Threshold harus dipilih pada validation, bukan test |
+| 9 | Threshold 50% menukar coverage dengan akurasi | Unknown rate 9,03 persen; selective accuracy 91,43 persen; accuracy at threshold 83,17 persen | Threshold harus dipilih pada validation, bukan test |
 | 10 | Terjadi domain mismatch antara foto stok dan data camera trap | Accuracy 35,71 persen pada 14 foto stok | Metrik OOD, bukan akurasi lapangan |
 | 11 | Detektor belum dievaluasi penuh | End-to-end hanya tiga citra | Perlu ground truth bbox untuk mengukur detection precision dan recall |
 | 12 | Kontrak API sudah baik | Validasi, skema, status, dan cleanup lulus 17 test | Risiko integrasi rendah |
